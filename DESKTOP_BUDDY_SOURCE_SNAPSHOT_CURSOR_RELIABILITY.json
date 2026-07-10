@@ -1,0 +1,608 @@
+{
+  "snapshot": "desktop-buddy-source-of-truth-cursor-runtime-reliability",
+  "date": "2026-07-07",
+  "base": "desktop-buddy-src-source-of-truth-phase-delta-2026-07-06.zip",
+  "sourceFileCount": 117,
+  "changedFiles": [
+    "src/services/desktop-hooks/GlobalCursorTracker.ts"
+  ],
+  "preserves": [
+    "Phase 1-8",
+    "Phase Alpha",
+    "Phase Gamma",
+    "Phase Delta foundation",
+    "provider retry",
+    "cursor/drag animations",
+    "voice",
+    "memory",
+    "personality",
+    "tasks"
+  ],
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "7801307c7c56f801df1cdbac4cb43d6ea13d3066b0d7350dadd32beb2f0fc552",
+      "bytes": 385
+    },
+    {
+      "path": "src/agents/config/AgentConfigurationBoundary.ts",
+      "sha256": "c98962a588cff93f80b8655a36128c0a8cdc289d25978254d6d6abfc3cfd6e77",
+      "bytes": 5798
+    },
+    {
+      "path": "src/agents/connectors/EchoAgentConnector.ts",
+      "sha256": "d06124e1523546b21e085f0195884e3e887aee159a7c097476ea89566f31bf87",
+      "bytes": 2801
+    },
+    {
+      "path": "src/agents/connectors/FunctionAgentConnector.ts",
+      "sha256": "04298c906b18e1361eb13633f58623ea224443b59ca23d5ab41f2e71ad430ca7",
+      "bytes": 1295
+    },
+    {
+      "path": "src/agents/createAgentSystem.ts",
+      "sha256": "8de249a4e8cca0df1edf343b2ad21ba586bcac9bc95f0b82d80f9349cd28dc57",
+      "bytes": 1988
+    },
+    {
+      "path": "src/agents/index.ts",
+      "sha256": "1e72a7a65c94d2040ab05d4e16269ad94879ed3a1823ec8f99ef5651737029f5",
+      "bytes": 614
+    },
+    {
+      "path": "src/agents/models/AgentTypes.ts",
+      "sha256": "6809d1edcb694453db19cedd4cfcfea29aa55eeca7c273a1bc78861aa61cfd19",
+      "bytes": 6584
+    },
+    {
+      "path": "src/agents/planning/AgentCapabilityRouter.ts",
+      "sha256": "024966983ae06eb64ad961db0a3a17c5535d002f6e88951d44bdd6ee5e71c3c5",
+      "bytes": 2910
+    },
+    {
+      "path": "src/agents/planning/AgentPlanningTypes.ts",
+      "sha256": "d430bfe704ada6847d3773e81e034f47f9ec53e6203d4b88814841502859f5a5",
+      "bytes": 2429
+    },
+    {
+      "path": "src/agents/planning/AgentRecoveryPolicy.ts",
+      "sha256": "ac972096ed434ccaf38e4c7e355bd536c9a81766541084c4b01cfd0c8b033c2b",
+      "bytes": 1408
+    },
+    {
+      "path": "src/agents/planning/DeterministicTaskDecomposer.ts",
+      "sha256": "a11ab14d6e23cff867f0f5960156d73ac325bbbf6ee2941a6ac84768800202bd",
+      "bytes": 3126
+    },
+    {
+      "path": "src/agents/planning/MultiAgentCoordinator.ts",
+      "sha256": "9ac703c958e74988a182206f0530d3378faa35ef1469340b045c5e45fd455a44",
+      "bytes": 15217
+    },
+    {
+      "path": "src/agents/runtime/AgentConnectorRuntime.ts",
+      "sha256": "1549cf836f4357cf3fe4118ebafb8c233cff68a202ebe8127afc3e3cd4a856b0",
+      "bytes": 12716
+    },
+    {
+      "path": "src/agents/runtime/AgentRegistry.ts",
+      "sha256": "1779201f1ef67f0c29941ae9197bba4acee9fd9a3aa19741222e9a63faafa39e",
+      "bytes": 3714
+    },
+    {
+      "path": "src/agents/runtime/AgentTaskBridge.ts",
+      "sha256": "00ac05c9288ddeae41d210bbb3e46bfef383c1e1173e7b15643ecd69e09587e1",
+      "bytes": 5699
+    },
+    {
+      "path": "src/agents/runtime/AsyncEventQueue.ts",
+      "sha256": "68ee78fc168e2c5cc654f9e7d77beb7b13f757ac9b92ae539aecb818e701357b",
+      "bytes": 1412
+    },
+    {
+      "path": "src/agents/testing/AgentConnectorSelfTest.ts",
+      "sha256": "7adcb7a24cde5e8f79b24980321090759797c3a2eab840fa6a9f1a90286dcf44",
+      "bytes": 6858
+    },
+    {
+      "path": "src/agents/testing/MultiAgentCoordinatorSelfTest.ts",
+      "sha256": "da8f03279284218e26cbb8ca6176691b764b6cc11ef954021f8058a91b6fd3ca",
+      "bytes": 5604
+    },
+    {
+      "path": "src/ai/agents/LocalUtilityResponder.ts",
+      "sha256": "044073c346f042b6923184eab6ae0d4f32b7f2c6ece79d64fbbccb3165312b14",
+      "bytes": 7164
+    },
+    {
+      "path": "src/ai/agents/RoutedProviderVoiceAgent.ts",
+      "sha256": "3722c544c1e2fd6c815169f2986ffd9f58914896d7d22f9251529de0b0ca899a",
+      "bytes": 10101
+    },
+    {
+      "path": "src/ai/conversation/HybridConversationResolver.ts",
+      "sha256": "7607db048b560348e7b796f53d72dd848e8f282862addad5f8c015843c9541a5",
+      "bytes": 2550
+    },
+    {
+      "path": "src/ai/models/AIConversationEnvelope.ts",
+      "sha256": "9f0bf5c65fe2579c51a12666670cd171310b83bc8cd964f6491bc0b263d78120",
+      "bytes": 18607
+    },
+    {
+      "path": "src/ai/models/AIProviderTypes.ts",
+      "sha256": "934df323e8264bb03292a01a5a0ddb8d2fcd0cf02ffa76166d2eced122f87aa5",
+      "bytes": 4048
+    },
+    {
+      "path": "src/ai/reactions/CharacterExpressionCommand.ts",
+      "sha256": "3378bc1c883ffd086edb5339279cf54a8b5ca4cba7a7cc0a358a188c354a68a8",
+      "bytes": 4804
+    },
+    {
+      "path": "src/ai/reactions/CharacterReactionPolicy.ts",
+      "sha256": "93068b361898126d83dae1037bcfd78b6dd5819c99b26ec9da2022cb79cc01c2",
+      "bytes": 4935
+    },
+    {
+      "path": "src/ai/services/AIProviderService.ts",
+      "sha256": "106f441aab9c7b0bfc38c96478524859b519e633a8d1e60b4c433977c2c2220b",
+      "bytes": 4643
+    },
+    {
+      "path": "src/animation/config/animationProfiles.ts",
+      "sha256": "6079c23e510075c472ce1e78b6febb979e1e73a68b074764b54c65a2c6fe64b9",
+      "bytes": 9072
+    },
+    {
+      "path": "src/animation/runtime/CharacterAnimationScheduler.ts",
+      "sha256": "673a4956aba70c327a1bad466c6938a1796b7cdce53e73e8ec8078781ade53ec",
+      "bytes": 6095
+    },
+    {
+      "path": "src/animation/runtime/DesktopBuddyAnimationEngine.ts",
+      "sha256": "c3276b0bec5d5ca22f7104d76239b42d95eba78d78aaacb08bf75ce55658a933",
+      "bytes": 7545
+    },
+    {
+      "path": "src/animation/runtime/RootMotionPlayer.ts",
+      "sha256": "efc51790dc34dab52d636352c13245808ce34b86a4f1299beab6fb24fceb097c",
+      "bytes": 6737
+    },
+    {
+      "path": "src/animation/types/AnimationProfiles.ts",
+      "sha256": "d71449c25904008b9dac5f31f8efb5678354f52f67c1c3925e6237f5552ef2f7",
+      "bytes": 415
+    },
+    {
+      "path": "src/animation/types/AnimationTypes.ts",
+      "sha256": "c82a6b83ab16ed1d5daad83ff9dacb754483e17a55bea23b8d859e183b5451ea",
+      "bytes": 2892
+    },
+    {
+      "path": "src/app/events/TypedEventBus.ts",
+      "sha256": "b877d044ad5b26e9426f9ad4d5a048a19c47e8a58089e23834a7dbf59cdf16e4",
+      "bytes": 1242
+    },
+    {
+      "path": "src/app/window/DesktopWindowService.ts",
+      "sha256": "28cefe69bbaf1899ba91737785a69ca8f4f5c77969a7a8a8e8a28ddb19017fa5",
+      "bytes": 8933
+    },
+    {
+      "path": "src/app/window/WindowDragPhysics.ts",
+      "sha256": "55c45f806d4fe4d47589f8b9856d596e8fc8ff6f1273c2ab4ca02c70a39b63c4",
+      "bytes": 1619
+    },
+    {
+      "path": "src/assets/react.svg",
+      "sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "bytes": 4126
+    },
+    {
+      "path": "src/characters/createCharacterSystem.ts",
+      "sha256": "f44d28b1a5f625d2ebb3105536244895e12ece9c2276b1b19ef88c2269a9a6af",
+      "bytes": 371
+    },
+    {
+      "path": "src/characters/live2d/Live2DCharacterRuntime.ts",
+      "sha256": "00e4e03b5ddb4e565f42309e404543fc22da7f313a7235768d0ccada3cca80a4",
+      "bytes": 14334
+    },
+    {
+      "path": "src/characters/live2d/Live2DPropLayer.ts",
+      "sha256": "c7160e2a0d5e0637b6c2061edc056219bf09e83911e65c5ac66907f3b51e7a16",
+      "bytes": 12458
+    },
+    {
+      "path": "src/characters/live2d/cubism6RenderOrderBridge.ts",
+      "sha256": "325bc7252a775e65571a65681ccea0e2502234a1e9b1878b65e3e327e90fef67",
+      "bytes": 1841
+    },
+    {
+      "path": "src/characters/live2d/live2dAssetSchemas.ts",
+      "sha256": "2486cf4c83a83b753dc1aa1b6322db8684a61ba8c869fc4d83a03c874fe89318",
+      "bytes": 960
+    },
+    {
+      "path": "src/characters/manifests/yachiyo.ts",
+      "sha256": "fc7907bc9e4a72cc4f2e97b04cb06bb72c80e3a8117061ee58cb242358656b1b",
+      "bytes": 1213
+    },
+    {
+      "path": "src/characters/registry/CharacterRegistry.ts",
+      "sha256": "95570bee400582ffb8feca297c07152fd60f400b3650deeaa2f6e484e6c9df10",
+      "bytes": 887
+    },
+    {
+      "path": "src/characters/services/CharacterService.ts",
+      "sha256": "7ba7e0e82ed45d1fdcbf867f8da49c47c3d9610e3e505e0c7de8ee4abd00e30d",
+      "bytes": 6575
+    },
+    {
+      "path": "src/characters/types/CharacterEvents.ts",
+      "sha256": "beb53698bc7992b13cc8a63ddff69caffeccaa1c2e2cac906f05ec040c0c0cb4",
+      "bytes": 1098
+    },
+    {
+      "path": "src/characters/types/CharacterManifest.ts",
+      "sha256": "d34b5374cc6e350d4c6b9b884b3c142cd1723740da086818860b5db2616a795a",
+      "bytes": 1518
+    },
+    {
+      "path": "src/characters/types/CharacterRuntime.ts",
+      "sha256": "67f1c8d53a32ee3f31a1c1304cf0ff453afd56eec6aebb7443599b5c07d757f4",
+      "bytes": 1858
+    },
+    {
+      "path": "src/components/ExpressionTestHarness(before_face_change).tsx.backup",
+      "sha256": "81e6b140b79174d91bd5c8cfe75060e2c77b0967326137b4a6bd3700ac2119db",
+      "bytes": 15968
+    },
+    {
+      "path": "src/components/ExpressionTestHarness.tsx",
+      "sha256": "9bdc0ba207b9c3d7dd2aa8fc133fdefacb761d8847fb74891e1466cc32a547af",
+      "bytes": 194
+    },
+    {
+      "path": "src/components/ExpressionTestHarness.tsx.backup",
+      "sha256": "6f22bf0cfd87c20e42bb9156ad479d6719dab24bfd474ee2f077b27ed676daf4",
+      "bytes": 11128
+    },
+    {
+      "path": "src/components/ExpressionTestHarness1.tsx.backup",
+      "sha256": "9770b2c0694436f8e214421dab7ba4581489876fae46d212875327176200dabb",
+      "bytes": 13000
+    },
+    {
+      "path": "src/components/ExpressionTestHarness2.tsx.backup",
+      "sha256": "ee1a3d5396530bc478d097fb47e29c26ac5188bcd7f127b4b839cc6e89feb00c",
+      "bytes": 15016
+    },
+    {
+      "path": "src/config/ConversationPresets.ts",
+      "sha256": "f12c1c81369231cb75665d6517ceafa39ea14b9941b334895443fe6d5c62434c",
+      "bytes": 4694
+    },
+    {
+      "path": "src/config/LocalVoiceResponses.ts",
+      "sha256": "d390e33606382d5503f63f94b2c11036b9f4032b6c31b87d5f9244e97da822ca",
+      "bytes": 4427
+    },
+    {
+      "path": "src/config/personalities/female.default.json",
+      "sha256": "68fbe1353f20b1bb0af602752295961ad2ae9c1092954037f7bd22e3ef108347",
+      "bytes": 1204
+    },
+    {
+      "path": "src/config/personalities/male.default.json",
+      "sha256": "b353a77b49c74df5a3907d4adde61be93144443715b9fa18aa376fea82b70204",
+      "bytes": 1165
+    },
+    {
+      "path": "src/index.css",
+      "sha256": "e52f32d870021641f3cf8b194419c05e43a33f4438e7010b5a41ba804d3625e9",
+      "bytes": 38707
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "6368e9a1b373c555b2c9e19f879f180887e4827df8c323ff9ad21f2b8290f1ba",
+      "bytes": 245
+    },
+    {
+      "path": "src/memory/agents/MemoryAwareVoiceAgent.ts",
+      "sha256": "0fc05e8022f55a4ce0fb0dafd91fb4f67385d28a1f3a9c29d131ca3c3697677b",
+      "bytes": 18492
+    },
+    {
+      "path": "src/memory/extraction/DeterministicFactExtractor.ts",
+      "sha256": "419017ac34b4a3563c67a775c20adb200128e986098ec2ca57b3f647589ed472",
+      "bytes": 26400
+    },
+    {
+      "path": "src/memory/intelligence/MemoryTaxonomy.ts",
+      "sha256": "8a23b44f884938ce2fe6f62ee8ac925e969f5f0bf249c0bc8649214397c50c8a",
+      "bytes": 9504
+    },
+    {
+      "path": "src/memory/models/MemoryTypes.ts",
+      "sha256": "fef977923ccefe11b34660947a65c12219e214461fb6bf804fb374b7e017a5ec",
+      "bytes": 2282
+    },
+    {
+      "path": "src/memory/services/MemoryService.ts",
+      "sha256": "a52b0896a2c8a262535d8ab23c2978a440613c67a405ce0cc9c8114876612fdd",
+      "bytes": 50055
+    },
+    {
+      "path": "src/memory/storage/MemoryStore.ts",
+      "sha256": "b9fadfb5e347d3d240376d94271f3ba61eb2ad32c5badec15be1f8dcbe9499a7",
+      "bytes": 7197
+    },
+    {
+      "path": "src/memory/structured/StructuredMemory.ts",
+      "sha256": "987b831584c42ceeb969068154f51e18bbf30f4f13bd2223eb1b2c8ab1e347d4",
+      "bytes": 6364
+    },
+    {
+      "path": "src/memory/vectors/HashedTokenVectorizer.ts",
+      "sha256": "982603da9544f5b932f8fb0f72955c992b1d6853a9852ae9e3e198cfedb7186d",
+      "bytes": 2701
+    },
+    {
+      "path": "src/personality/models/PersonalityTypes.ts",
+      "sha256": "7550ad59512aad88ab06071a648318ce2aa35d1e1454f80cb5b8b926fdc31242",
+      "bytes": 1241
+    },
+    {
+      "path": "src/personality/services/PersonalityService.ts",
+      "sha256": "014df0e0b6465dfe5dcf6e01dae83fae3d94c33de205100a6e438405f418fcd2",
+      "bytes": 8652
+    },
+    {
+      "path": "src/security/createSecuritySystem.ts",
+      "sha256": "22bbf9f16974105cec486fda0dc34d22628f58b3e59cdd33c4df17f932d06ab6",
+      "bytes": 860
+    },
+    {
+      "path": "src/security/index.ts",
+      "sha256": "ca66222e0e862e37b1e0d1cbbcd6df66acad52478c081cb5b55f70298d28095f",
+      "bytes": 283
+    },
+    {
+      "path": "src/security/models/SecurityTypes.ts",
+      "sha256": "546c6fcd538a9e5b7d23e03a81f2f56beccad3172de5d9853bc2a2612470b0e9",
+      "bytes": 1809
+    },
+    {
+      "path": "src/security/services/AgentSecurityGateService.ts",
+      "sha256": "46c80209f2e76e0916ad4261c5f35d5722eb3f94ff428f4ed748940e999cc1a5",
+      "bytes": 2713
+    },
+    {
+      "path": "src/security/services/EmergencyStopService.ts",
+      "sha256": "46d1dec95cc6ac3b8e408e8180806745807e9ce87f3e3e6776b16ba7ac94ac46",
+      "bytes": 1093
+    },
+    {
+      "path": "src/security/services/PermissionPolicyService.ts",
+      "sha256": "08a5a19bf90402bbc72da935553bdd2ad7d4e9695a8161ba70a7dd09e971d550",
+      "bytes": 5070
+    },
+    {
+      "path": "src/security/services/SecurityAuditService.ts",
+      "sha256": "263b2b15ed5c4e4a1f05d4a82fcbf7114569e9695fd1e03ffb33a82be8789c78",
+      "bytes": 816
+    },
+    {
+      "path": "src/security/testing/SecurityFoundationSelfTest.ts",
+      "sha256": "63ffb166963d328a60207c0e4754edc659ab7081e5d26cb21a8d2ba5eb08c898",
+      "bytes": 5439
+    },
+    {
+      "path": "src/services/desktop-hooks/CursorLookMapping.ts",
+      "sha256": "40080350346ce7bf805e6015d225f8ee340d40547490ddcafdae9b6f009ff1f3",
+      "bytes": 674
+    },
+    {
+      "path": "src/services/desktop-hooks/GlobalCursorTracker.ts",
+      "sha256": "37aa1e8e35810de0e1c341fdc8564d9655ac13728b81ab2870fdf1016ce3c0b5",
+      "bytes": 9469
+    },
+    {
+      "path": "src/services/desktop-hooks/GlobalKeyboardActivityMonitor.ts",
+      "sha256": "1377af8c033d278c8ad6252949a6abb84f868cc133863ce2f49182157c447395",
+      "bytes": 9977
+    },
+    {
+      "path": "src/services/desktop-hooks/SystemIdleMonitor.ts",
+      "sha256": "bcd80d5c6bbfd95bc8531c596a0e4ef42f0867e3376d45816b437f4d60eb2fd7",
+      "bytes": 2703
+    },
+    {
+      "path": "src/services/preferences/BuddyPreferenceStore.ts",
+      "sha256": "bc9d5bf839f14b80180bb10edec19f30e364c6fb4a1140ce685df6d9f182d9ad",
+      "bytes": 10677
+    },
+    {
+      "path": "src/services/voice-manager/BrowserSpeechRecognitionAdapter.ts",
+      "sha256": "9dcaec654d509d55ad9aaa99f217acf91094484a71a87113157fbee5ecc9edd3",
+      "bytes": 6291
+    },
+    {
+      "path": "src/services/voice-manager/BrowserSpeechSynthesisService.ts",
+      "sha256": "7c71990ca976cae72fefea34345930b0d818cd64057643051567959f27152d8b",
+      "bytes": 5830
+    },
+    {
+      "path": "src/services/voice-manager/CharacterLanguageStyle.ts",
+      "sha256": "f1e4dadcfdff3efe092941c2eb299523b359b0cfd6423a6ba465a2e872758057",
+      "bytes": 5573
+    },
+    {
+      "path": "src/services/voice-manager/ConversationPresetLibrary.ts",
+      "sha256": "c9d5cbce5b49f4e83aa16f4b6822a5518cf7de706e621150e3e8b822f098b119",
+      "bytes": 10571
+    },
+    {
+      "path": "src/services/voice-manager/CustomVoiceProfileService.ts",
+      "sha256": "7c711f8fcc1f58a5a409f0a3503db4a0a29eca4c3f9bdceb650a2f9b3f1b094c",
+      "bytes": 6393
+    },
+    {
+      "path": "src/services/voice-manager/EdgeTtsSynthesisService.ts",
+      "sha256": "6feb9958c8ffe8e04f875d2ff49a205de281df1f2b84e47796be5dab495e3a2a",
+      "bytes": 9023
+    },
+    {
+      "path": "src/services/voice-manager/EdgeVoiceResolver.ts",
+      "sha256": "706de57bdc105acc33bf0797455f2fa7f899ffd5d5ce4bfdf97625b56d21b367",
+      "bytes": 4174
+    },
+    {
+      "path": "src/services/voice-manager/GTtsSynthesisService.ts",
+      "sha256": "99e2f1066e7da6bceb717c1c9725417cd39edb6f19eeeb9c09a76195468bee2f",
+      "bytes": 2984
+    },
+    {
+      "path": "src/services/voice-manager/LanguageIntentResolver.ts",
+      "sha256": "e79395d74b5043176711a5418d061b54498c9d674c27640834249f51a32ceab7",
+      "bytes": 20758
+    },
+    {
+      "path": "src/services/voice-manager/LocalDemoVoiceAgent.ts",
+      "sha256": "fb021acaf03b6e9060aa1e86e2e0b6e7191aa7a0496718c3cd40097081ffadb8",
+      "bytes": 667
+    },
+    {
+      "path": "src/services/voice-manager/LocalVoiceCloneSynthesisService.ts",
+      "sha256": "fa6e104284d216df80a03cf2dbfc9e79e779985f15d1fc008961e6b1e7f6d597",
+      "bytes": 2842
+    },
+    {
+      "path": "src/services/voice-manager/LocalVoiceEngineProcessService.ts",
+      "sha256": "e3b8be0f039240a2cf15f7273547a7bc82f7d4beaed637f91d182683906e7a90",
+      "bytes": 863
+    },
+    {
+      "path": "src/services/voice-manager/MicrophoneLevelMonitor.ts",
+      "sha256": "9790209da4732df765e7ddaf8c210813113eebef85823a7bf36f6d9bb3947a2f",
+      "bytes": 2137
+    },
+    {
+      "path": "src/services/voice-manager/MultilingualSpeechRecognitionService.ts",
+      "sha256": "e123e59a3b6e6660a850f8a94a78ddca83cf45ac82d0bb2e89cfc9ae7c9a415a",
+      "bytes": 7016
+    },
+    {
+      "path": "src/services/voice-manager/PiperVoiceSynthesisService.ts",
+      "sha256": "55008c6f44408b5dfb17b1cfd40d7c57799498a92722fb06a9f5918b4ebe30a4",
+      "bytes": 3928
+    },
+    {
+      "path": "src/services/voice-manager/PreGeneratedVoicePackSynthesisService.ts",
+      "sha256": "b9153c32f4691681d3f13754ab8f9349278fe8f65bae37deb543d8ed29e239ac",
+      "bytes": 2863
+    },
+    {
+      "path": "src/services/voice-manager/SpeechTextSanitizer.ts",
+      "sha256": "cceae3fafcbe71162b8da0821409719083e2e94c9b9a179ec644b7d23d2fb5a6",
+      "bytes": 5515
+    },
+    {
+      "path": "src/services/voice-manager/VoiceCatalog.ts",
+      "sha256": "5bf703310d97c9b3081aee2fca06e5bf7f7aa24142a224b12ee8fadd890b6b64",
+      "bytes": 1668
+    },
+    {
+      "path": "src/services/voice-manager/VoiceConversationController.ts",
+      "sha256": "a3ed87ee4ead6712328516a45ec244afa02bf01e0068e126433b13c4c2fca8fb",
+      "bytes": 50206
+    },
+    {
+      "path": "src/services/voice-manager/VoiceConversationTypes.ts",
+      "sha256": "2aa76ccb84383f8a20a8871b549a63b05827b24c43ec667ad7e172f502df0567",
+      "bytes": 8523
+    },
+    {
+      "path": "src/services/voice-manager/VoiceSampleAudioProcessor.ts",
+      "sha256": "bd05944773a62a8a1c74c349cb351470e7a9fef8323842b9556dadc09a0989c4",
+      "bytes": 3925
+    },
+    {
+      "path": "src/services/voice-manager/VoiceSampleRecorder.ts",
+      "sha256": "69f39afd03fc4c8d43557757346af2abf70585e4f1124e7d05f6083974ae6eca",
+      "bytes": 2111
+    },
+    {
+      "path": "src/tasks/models/TaskTypes.ts",
+      "sha256": "2e041af60556e00bbf323e9d0c733cc8c5a241d9e182d27c6a07993c7b4f21fd",
+      "bytes": 3528
+    },
+    {
+      "path": "src/tasks/services/TaskService.ts",
+      "sha256": "de2142b013e8da4131f72081273e8cdaa5b53a21ef16fa1a43ec902f69cb2fc3",
+      "bytes": 25974
+    },
+    {
+      "path": "src/tasks/storage/TaskStore.ts",
+      "sha256": "8cbedf5a8f4723f4029d8e1a4031c60e41d2d59cc1ade5a06f5fff5850729872",
+      "bytes": 2897
+    },
+    {
+      "path": "src/ui/components/AIProviderPanel.tsx",
+      "sha256": "6ad18063976f1e128de4af2529e9fedc95494da8881d613b29794070ca90fff3",
+      "bytes": 22609
+    },
+    {
+      "path": "src/ui/components/CharacterQuickPanel.tsx",
+      "sha256": "bc4e6c1c4bdc5832462b8564cf86849e7f255b605a7e4286096353f65074b2b4",
+      "bytes": 30691
+    },
+    {
+      "path": "src/ui/components/CharacterRadialMenu.tsx",
+      "sha256": "deb5baf4346a336c5cfaee89e0a927e3537c7c6dc338c52d3c51b934f58b34b9",
+      "bytes": 2798
+    },
+    {
+      "path": "src/ui/components/CustomVoiceProfilePanel.tsx",
+      "sha256": "e0e3f13d5486b0b60fc212b299cedbc127a3f44766b098f8e2b522da8d78a068",
+      "bytes": 9636
+    },
+    {
+      "path": "src/ui/components/MemoryPanel.tsx",
+      "sha256": "1b632cdf2fafa2c7c9648ac07a3128a5c63e4401a92f477f1a903f68fc44581a",
+      "bytes": 13417
+    },
+    {
+      "path": "src/ui/components/PersonalityPanel.tsx",
+      "sha256": "c2bb3c7e566407fb4f9ab000ab83972c7ddc2186bff163a4f4c962429c62fe1d",
+      "bytes": 4622
+    },
+    {
+      "path": "src/ui/components/TaskMonitorPanel.tsx",
+      "sha256": "82baeda12e40bb791a91f2804730828882f466ee43800b43c63ec5e2a1c2eb91",
+      "bytes": 7225
+    },
+    {
+      "path": "src/ui/components/VoiceConversationPanel.tsx",
+      "sha256": "7dd34b87cd84b0abe94cae35b1b8b12057f9961961e2929910acdaf49369619f",
+      "bytes": 7143
+    },
+    {
+      "path": "src/ui/pages/CharacterWorkbench.tsx",
+      "sha256": "e8378e6a89c94c92fa0c1ade3295b2a5359a44de12488602d6b3a66af78f14f0",
+      "bytes": 11467
+    },
+    {
+      "path": "src/ui/pages/DesktopBuddyOverlay.tsx",
+      "sha256": "fbc491a07799833114f717995dba2d2d212979126991d1926f0459b7586ea99a",
+      "bytes": 45972
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "sha256": "4f7a9886cd0e07ef0eeb8e157d2417d2ffb3e94f3fb27f89e9b5956716a37ff3",
+      "bytes": 150
+    }
+  ]
+}

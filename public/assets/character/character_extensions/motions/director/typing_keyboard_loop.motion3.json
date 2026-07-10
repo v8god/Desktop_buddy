@@ -1,0 +1,169 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 0.6,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.12,
+    "FadeOutTime": 0.18,
+    "CurveCount": 8,
+    "TotalSegmentCount": 24,
+    "TotalPointCount": 32,
+    "_note": "Alternating left/right typing with shoulder taps, small body rhythm, downward gaze. External keyboard and particles are rendered by Live2DPropLayer."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        4.5,
+        0,
+        0.6,
+        4.5
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.32,
+        0,
+        0.6,
+        -0.32
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_L2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.2,
+        0,
+        0.15,
+        0.68,
+        0,
+        0.3,
+        0.24,
+        0,
+        0.45,
+        0.68,
+        0,
+        0.6,
+        0.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.62,
+        0,
+        0.15,
+        0.22,
+        0,
+        0.3,
+        0.62,
+        0,
+        0.45,
+        0.22,
+        0,
+        0.6,
+        0.62
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_ShoulderL",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.02,
+        0,
+        0.15,
+        0.18,
+        0,
+        0.3,
+        0.04,
+        0,
+        0.45,
+        0.18,
+        0,
+        0.6,
+        0.02
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_ShoulderR",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.16,
+        0,
+        0.15,
+        0.03,
+        0,
+        0.3,
+        0.16,
+        0,
+        0.45,
+        0.03,
+        0,
+        0.6,
+        0.16
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_BodyZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.45,
+        0,
+        0.15,
+        0.45,
+        0,
+        0.3,
+        -0.45,
+        0,
+        0.45,
+        0.45,
+        0,
+        0.6,
+        -0.45
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBreath",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.48,
+        0,
+        0.3,
+        0.58,
+        0,
+        0.6,
+        0.48
+      ]
+    }
+  ]
+}

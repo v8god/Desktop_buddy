@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Python virtual environments
+.venv/
+venv/
+voice-engine/.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Rust and Tauri build output
+target/
+src-tauri/target/
+
+# Local backup archives
+/src-tauri.zip
+/public.zip
+/set of files.zip
+/set of files1.zip
+/set of files2.zip
+
+/public/assets/character_yachiyo.zip
+/public/assets/character_yachiyo2.zip
+/public/assets/character.zip

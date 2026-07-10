@@ -1,0 +1,39 @@
+{
+	"Version": 3,
+	"Meta": {
+		"Duration": 0.7,
+		"Fps": 30.0,
+		"Loop": false,
+		"AreBeziersRestricted": true,
+		"CurveCount": 1,
+		"TotalSegmentCount": 4,
+		"TotalPointCount": 5,
+		"FadeInTime": 0.05,
+		"FadeOutTime": 0.2
+	},
+	"Curves": [
+		{
+			"Target": "Parameter",
+			"Id": "ParamAngleX",
+			"FadeInTime": -1.0,
+			"FadeOutTime": -1.0,
+			"Segments": [
+				0.0,
+				0.0,
+				0,
+				0.15,
+				-15.0,
+				0,
+				0.35,
+				15.0,
+				0,
+				0.55,
+				-10.0,
+				0,
+				0.7,
+				0.0
+			]
+		}
+	],
+	"UserData": []
+}

@@ -1,0 +1,142 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 0.8,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.05,
+    "FadeOutTime": 0.2,
+    "CurveCount": 7,
+    "TotalSegmentCount": 18,
+    "TotalPointCount": 25,
+    "_note": "Flailing while suspended (gravity off) or while being dragged",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.2,
+        8,
+        0,
+        0.4,
+        -8,
+        0,
+        0.6,
+        6,
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_L1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.2,
+        0,
+        0.2,
+        0.7,
+        0,
+        0.4,
+        0.2,
+        0,
+        0.6,
+        0.7,
+        0,
+        0.8,
+        0.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -0.2,
+        0,
+        0.2,
+        -0.7,
+        0,
+        0.4,
+        -0.2,
+        0,
+        0.6,
+        -0.7,
+        0,
+        0.8,
+        -0.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_Foot_L",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        0.4,
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_Foot_R",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        -0.4,
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeLOpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        1.4,
+        0,
+        0.8,
+        1.4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeROpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        1.4,
+        0,
+        0.8,
+        1.4
+      ]
+    }
+  ]
+}

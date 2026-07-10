@@ -1,0 +1,82 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 1.2,
+    "Fps": 30.0,
+    "Loop": false,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.1,
+    "FadeOutTime": 0.4,
+    "CurveCount": 4,
+    "TotalSegmentCount": 8,
+    "TotalPointCount": 12,
+    "_note": "Lean away, head turned, hands/palms reject feeling",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.3,
+        -12,
+        0,
+        1.2,
+        -10
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_BodyX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.3,
+        -6,
+        0,
+        1.2,
+        -5
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_L1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.3,
+        0.4,
+        0,
+        1.2,
+        0.3
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.3,
+        -0.4,
+        0,
+        1.2,
+        -0.3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+    "Type": "Live2D Expression",
+    "_note": "Perked up, friend spotted",
+    "Parameters": [
+        {
+            "Id": "ParamExpression_1",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamExpression_2",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamExpression_3",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamExpression_4",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamHide_EyesL1",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamHighLightHide_EyesL1",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamHide_EyeSocket",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamHide_EyeSocket2",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngleX",
+            "Value": 8.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngleY",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngleZ",
+            "Value": 4.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngle_HeadX",
+            "Value": 8.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngle_HeadY",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamAngle_HeadZ",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamEyeLOpen",
+            "Value": 1.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamEyeROpen",
+            "Value": 1.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamMouthForm",
+            "Value": 0.8,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamMouthOpenY",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamCheek",
+            "Value": 0.4,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamEyeSmile_Happy_L",
+            "Value": 0.7,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamEyeSmile_Happy_R",
+            "Value": 0.7,
+            "Blend": "Add"
+        }
+    ]
+}

@@ -1,0 +1,617 @@
+{
+    "version": "1.0",
+    "effects": [
+        {
+            "id": "particles_celebrate",
+            "trigger": "celebrate",
+            "type": "particle_burst",
+            "description": "Confetti burst on celebrate expression",
+            "config": {
+                "count": 40,
+                "colors": [
+                    "#FFD700",
+                    "#FF69B4",
+                    "#00BFFF",
+                    "#7FFF00"
+                ],
+                "spread_angle": 160,
+                "speed": [
+                    3,
+                    7
+                ],
+                "gravity": 0.15,
+                "lifetime_ms": 1800,
+                "origin": "top_center"
+            }
+        },
+        {
+            "id": "particles_friend_online",
+            "trigger": "friend_online",
+            "type": "particle_burst",
+            "description": "Star sparkle when friend comes online",
+            "config": {
+                "count": 12,
+                "colors": [
+                    "#FFFACD",
+                    "#FFD700"
+                ],
+                "shape": "star",
+                "spread_angle": 360,
+                "speed": [
+                    1,
+                    3
+                ],
+                "gravity": 0.05,
+                "lifetime_ms": 1000,
+                "origin": "character_center"
+            }
+        },
+        {
+            "id": "particles_ai_completed",
+            "trigger": "ai_completed",
+            "type": "particle_ring",
+            "description": "Sparkle ring on AI task done",
+            "config": {
+                "count": 10,
+                "colors": [
+                    "#E0F7FA",
+                    "#80DEEA",
+                    "#FFFFFF"
+                ],
+                "shape": "circle",
+                "radius_start": 20,
+                "radius_end": 60,
+                "lifetime_ms": 700,
+                "origin": "character_center"
+            }
+        },
+        {
+            "id": "screen_flash_surprised",
+            "trigger": "surprised",
+            "type": "screen_flash",
+            "description": "Subtle white flash on surprised",
+            "config": {
+                "color": "#FFFFFF",
+                "opacity_peak": 0.12,
+                "duration_ms": 180,
+                "easing": "ease-out"
+            }
+        },
+        {
+            "id": "screen_shake_thrown",
+            "trigger": "thrown",
+            "type": "screen_shake",
+            "description": "Screen shake when character is thrown",
+            "config": {
+                "intensity": 6,
+                "duration_ms": 300,
+                "decay": "exponential"
+            }
+        },
+        {
+            "id": "screen_shake_angry",
+            "trigger": "angry",
+            "type": "screen_shake",
+            "description": "Mild shake on angry",
+            "config": {
+                "intensity": 3,
+                "duration_ms": 200,
+                "decay": "linear"
+            }
+        },
+        {
+            "id": "overlay_zzz_sleep",
+            "trigger": "sleep",
+            "type": "overlay_text_float",
+            "description": "Floating ZZZ while sleeping",
+            "config": {
+                "text": "zzz",
+                "color": "#B0C4DE",
+                "font_size": 18,
+                "float_distance": 40,
+                "float_duration_ms": 2000,
+                "loop": true,
+                "origin": "head_top",
+                "offset": [
+                    10,
+                    -20
+                ]
+            }
+        },
+        {
+            "id": "overlay_ellipsis_ai_waiting",
+            "trigger": "ai_waiting",
+            "type": "overlay_text_float",
+            "description": "Animated ... while AI is thinking",
+            "config": {
+                "text": "...",
+                "color": "#D3D3D3",
+                "font_size": 16,
+                "animate": "fade_cycle",
+                "loop": true,
+                "origin": "head_top",
+                "offset": [
+                    0,
+                    -15
+                ]
+            }
+        },
+        {
+            "id": "glow_pulse_notification",
+            "trigger": "notification",
+            "type": "character_glow",
+            "description": "Soft glow pulse on notification",
+            "config": {
+                "color": "#FFD700",
+                "blur_radius": 18,
+                "opacity_peak": 0.6,
+                "pulse_count": 2,
+                "pulse_duration_ms": 400
+            }
+        },
+        {
+            "id": "glow_pulse_low_battery",
+            "trigger": "low_battery",
+            "type": "character_glow",
+            "description": "Red warning pulse on low battery",
+            "config": {
+                "color": "#FF4444",
+                "blur_radius": 14,
+                "opacity_peak": 0.5,
+                "pulse_count": 3,
+                "pulse_duration_ms": 600
+            }
+        },
+        {
+            "id": "blush_overlay_embarrassed",
+            "trigger": "embarrassed",
+            "type": "face_overlay",
+            "description": "Soft pink cheek blush overlay",
+            "config": {
+                "asset": "blush_soft.png",
+                "opacity": 0.55,
+                "blend_mode": "multiply",
+                "anchor": "face_center",
+                "fade_in_ms": 300,
+                "fade_out_ms": 600
+            }
+        },
+        {
+            "id": "trail_drag",
+            "trigger": "dragged",
+            "type": "motion_trail",
+            "description": "Ghost trail while being dragged",
+            "config": {
+                "trail_length": 5,
+                "opacity_start": 0.35,
+                "opacity_end": 0.0,
+                "color_tint": "#AADDFF",
+                "update_interval_ms": 30
+            }
+        },
+        {
+            "id": "sparkles_small",
+            "trigger": "soft_smile",
+            "type": "particle_burst",
+            "description": "Small ambient sparkle for gentle positive states (also used by happy, closed_eye_smile)",
+            "config": {
+                "count": 6,
+                "colors": [
+                    "#FFFACD",
+                    "#FFFFFF"
+                ],
+                "shape": "star",
+                "spread_angle": 360,
+                "speed": [
+                    0.5,
+                    1.5
+                ],
+                "gravity": 0.02,
+                "lifetime_ms": 900,
+                "origin": "character_center"
+            }
+        },
+        {
+            "id": "sparkles_big",
+            "trigger": "excited",
+            "type": "particle_burst",
+            "description": "Larger sparkle burst for excited/ai_completed states",
+            "config": {
+                "count": 18,
+                "colors": [
+                    "#FFD700",
+                    "#FFFFFF",
+                    "#87CEFA"
+                ],
+                "shape": "star",
+                "spread_angle": 360,
+                "speed": [
+                    2,
+                    5
+                ],
+                "gravity": 0.08,
+                "lifetime_ms": 1300,
+                "origin": "character_center"
+            }
+        },
+        {
+            "id": "confetti",
+            "trigger": "celebrate",
+            "type": "particle_burst",
+            "description": "Alias note: same visual family as particles_celebrate; kept separate id for director props[] reference",
+            "config": {
+                "count": 40,
+                "colors": [
+                    "#FFD700",
+                    "#FF69B4",
+                    "#00BFFF",
+                    "#7FFF00"
+                ],
+                "spread_angle": 160,
+                "speed": [
+                    3,
+                    7
+                ],
+                "gravity": 0.15,
+                "lifetime_ms": 1800,
+                "origin": "top_center"
+            }
+        },
+        {
+            "id": "star_glow",
+            "trigger": "proud",
+            "type": "character_glow",
+            "description": "Warm gold glow for proud pose",
+            "config": {
+                "color": "#FFD700",
+                "blur_radius": 16,
+                "opacity_peak": 0.5,
+                "pulse_count": 1,
+                "pulse_duration_ms": 800
+            }
+        },
+        {
+            "id": "anger_mark",
+            "trigger": "angry",
+            "type": "overlay_icon",
+            "description": "Classic anime anger cross mark above head",
+            "config": {
+                "asset": "anger_mark.png",
+                "anchor": "head_top",
+                "offset": [
+                    15,
+                    -25
+                ],
+                "scale": 0.5,
+                "shake": true,
+                "shake_intensity": 2,
+                "fade_in_ms": 100,
+                "lifetime_ms": 1200
+            }
+        },
+        {
+            "id": "irritation_mark",
+            "trigger": "annoyed",
+            "type": "overlay_icon",
+            "description": "Smaller single irritation mark for mild annoyance",
+            "config": {
+                "asset": "anger_mark.png",
+                "anchor": "head_top",
+                "offset": [
+                    12,
+                    -20
+                ],
+                "scale": 0.3,
+                "shake": false,
+                "fade_in_ms": 150,
+                "lifetime_ms": 1000
+            }
+        },
+        {
+            "id": "question_bubble",
+            "trigger": "thinking",
+            "type": "overlay_icon",
+            "description": "Thought bubble with question mark, loops while thinking",
+            "config": {
+                "asset": "question_bubble.png",
+                "anchor": "head_top",
+                "offset": [
+                    20,
+                    -30
+                ],
+                "scale": 0.4,
+                "loop": true,
+                "float_distance": 6,
+                "float_duration_ms": 1500
+            }
+        },
+        {
+            "id": "question_mark",
+            "trigger": "curious",
+            "type": "overlay_icon",
+            "description": "Single bouncing question mark for curiosity",
+            "config": {
+                "asset": "question_mark.png",
+                "anchor": "head_top",
+                "offset": [
+                    18,
+                    -28
+                ],
+                "scale": 0.35,
+                "bounce": true,
+                "fade_in_ms": 100,
+                "lifetime_ms": 1000
+            }
+        },
+        {
+            "id": "exclamation_mark",
+            "trigger": "surprised",
+            "type": "overlay_icon",
+            "description": "Pop-in exclamation mark for surprise/notification",
+            "config": {
+                "asset": "exclamation_mark.png",
+                "anchor": "head_top",
+                "offset": [
+                    10,
+                    -30
+                ],
+                "scale": 0.4,
+                "pop_scale_from": 0.0,
+                "pop_scale_to": 1.0,
+                "fade_in_ms": 80,
+                "lifetime_ms": 700
+            }
+        },
+        {
+            "id": "negative_mark",
+            "trigger": "disgusted",
+            "type": "overlay_icon",
+            "description": "Squiggle/negative mark for disgust reaction",
+            "config": {
+                "asset": "negative_mark.png",
+                "anchor": "head_side",
+                "offset": [
+                    -20,
+                    -10
+                ],
+                "scale": 0.35,
+                "fade_in_ms": 120,
+                "lifetime_ms": 900
+            }
+        },
+        {
+            "id": "blush_hearts",
+            "trigger": "embarrassed",
+            "type": "overlay_icon",
+            "description": "Small floating hearts alongside blush for embarrassed state",
+            "config": {
+                "asset": "blush_hearts.png",
+                "anchor": "face_side",
+                "offset": [
+                    25,
+                    -5
+                ],
+                "scale": 0.3,
+                "loop": true,
+                "float_distance": 8,
+                "float_duration_ms": 1200
+            }
+        },
+        {
+            "id": "bell",
+            "trigger": "notification",
+            "type": "overlay_icon",
+            "description": "Bell icon pop for notification alert",
+            "config": {
+                "asset": "bell.png",
+                "anchor": "head_top",
+                "offset": [
+                    20,
+                    -28
+                ],
+                "scale": 0.4,
+                "shake": true,
+                "shake_intensity": 3,
+                "fade_in_ms": 80,
+                "lifetime_ms": 900
+            }
+        },
+        {
+            "id": "online_ping",
+            "trigger": "friend_online",
+            "type": "overlay_icon",
+            "description": "Green ping/dot to indicate friend coming online",
+            "config": {
+                "asset": "online_ping.png",
+                "anchor": "head_side",
+                "offset": [
+                    22,
+                    -15
+                ],
+                "scale": 0.25,
+                "pulse": true,
+                "pulse_duration_ms": 600,
+                "lifetime_ms": 1500
+            }
+        },
+        {
+            "id": "loading_dots",
+            "trigger": "ai_waiting",
+            "type": "overlay_text_float",
+            "description": "Alias of overlay_ellipsis_ai_waiting referenced by director props[]",
+            "config": {
+                "text": "...",
+                "color": "#D3D3D3",
+                "font_size": 16,
+                "animate": "fade_cycle",
+                "loop": true,
+                "origin": "head_top",
+                "offset": [
+                    0,
+                    -15
+                ]
+            }
+        },
+        {
+            "id": "success_check",
+            "trigger": "ai_completed",
+            "type": "overlay_icon",
+            "description": "Green checkmark pop for completed AI task",
+            "config": {
+                "asset": "success_check.png",
+                "anchor": "head_top",
+                "offset": [
+                    15,
+                    -28
+                ],
+                "scale": 0.4,
+                "pop_scale_from": 0.0,
+                "pop_scale_to": 1.0,
+                "fade_in_ms": 100,
+                "lifetime_ms": 1000
+            }
+        },
+        {
+            "id": "keyboard",
+            "trigger": "typing",
+            "type": "overlay_sprite",
+            "description": "Keyboard prop shown in front of lower body during typing/focused states",
+            "config": {
+                "asset": "keyboard.png",
+                "anchor": "lower_body_front",
+                "placement_formula": "x = model.x + model.width*0.05; y = model.y + model.height*0.72; scale = model.scale.x*0.45",
+                "fade_in_ms": 150,
+                "fade_out_ms": 150
+            }
+        },
+        {
+            "id": "typing_particles",
+            "trigger": "typing",
+            "type": "overlay_icon",
+            "description": "Small key-press pulse particles synced to typing loop",
+            "config": {
+                "asset": "key_pulse.png",
+                "anchor": "keyboard_prop",
+                "pulse_interval_ms": [
+                    80,
+                    150
+                ],
+                "scale": 0.15,
+                "random_position": true
+            }
+        },
+        {
+            "id": "impact_star",
+            "trigger": "drop_plop",
+            "type": "overlay_icon",
+            "description": "Impact star burst on floor landing (gravity-on drop)",
+            "config": {
+                "asset": "impact_star.png",
+                "anchor": "ground_contact_point",
+                "scale": 0.6,
+                "pop_scale_from": 0.2,
+                "pop_scale_to": 1.2,
+                "fade_in_ms": 50,
+                "lifetime_ms": 400
+            }
+        },
+        {
+            "id": "motion_blur",
+            "trigger": "thrown",
+            "type": "screen_effect",
+            "description": "Directional motion blur strip during throw/fall",
+            "config": {
+                "direction": "vertical",
+                "intensity": 0.4,
+                "duration_ms": 500
+            }
+        },
+        {
+            "id": "battery_low",
+            "trigger": "low_battery",
+            "type": "overlay_icon",
+            "description": "Battery icon overlay (paired with existing glow_pulse_low_battery)",
+            "config": {
+                "asset": "battery_low.png",
+                "anchor": "head_side",
+                "offset": [
+                    20,
+                    -10
+                ],
+                "scale": 0.3,
+                "blink": true,
+                "blink_interval_ms": 800
+            }
+        },
+        {
+            "id": "tear_drop",
+            "trigger": "tear_drop",
+            "type": "overlay_icon",
+            "description": "Single sliding teardrop sprite for tear_drop state",
+            "config": {
+                "asset": "tear_drop.png",
+                "anchor": "face_side",
+                "offset": [
+                    -10,
+                    5
+                ],
+                "scale": 0.25,
+                "slide_distance": 15,
+                "slide_duration_ms": 600,
+                "fade_out_ms": 200
+            }
+        },
+        {
+            "id": "tears",
+            "trigger": "crying",
+            "type": "particle_stream",
+            "description": "Continuous tear stream for crying state",
+            "config": {
+                "rate_per_sec": 3,
+                "asset": "tear_drop.png",
+                "anchor": "eyes",
+                "fall_speed": 40,
+                "scale": 0.2,
+                "lifetime_ms": 700
+            }
+        },
+        {
+            "id": "zzz",
+            "trigger": "sleep",
+            "type": "overlay_text_float",
+            "description": "Alias of overlay_zzz_sleep referenced by director props[] for sleep state",
+            "config": {
+                "text": "zzz",
+                "color": "#B0C4DE",
+                "font_size": 18,
+                "float_distance": 40,
+                "float_duration_ms": 2000,
+                "loop": true,
+                "origin": "head_top",
+                "offset": [
+                    10,
+                    -20
+                ]
+            }
+        },
+        {
+            "id": "zzz_small",
+            "trigger": "sleepy",
+            "type": "overlay_text_float",
+            "description": "Smaller single Zzz for the lighter sleepy (pre-sleep) state",
+            "config": {
+                "text": "z",
+                "color": "#B0C4DE",
+                "font_size": 12,
+                "float_distance": 20,
+                "float_duration_ms": 1500,
+                "loop": true,
+                "origin": "head_top",
+                "offset": [
+                    8,
+                    -15
+                ]
+            }
+        }
+    ]
+}

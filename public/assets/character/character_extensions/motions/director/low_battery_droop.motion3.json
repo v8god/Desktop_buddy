@@ -1,0 +1,108 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 3.5,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.6,
+    "FadeOutTime": 0.6,
+    "CurveCount": 6,
+    "TotalSegmentCount": 10,
+    "TotalPointCount": 16,
+    "_note": "Body droops, slow blink, weak sway",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -8,
+        0,
+        1.75,
+        -10,
+        0,
+        3.5,
+        -8
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -2,
+        0,
+        1.75,
+        2,
+        0,
+        3.5,
+        -2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeLOpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.3,
+        0,
+        1.5,
+        0.1,
+        0,
+        1.7,
+        0.3
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeROpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.3,
+        0,
+        1.5,
+        0.1,
+        0,
+        1.7,
+        0.3
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_L1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.2,
+        0,
+        3.5,
+        0.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -0.2,
+        0,
+        3.5,
+        -0.2
+      ]
+    }
+  ]
+}

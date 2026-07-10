@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Desktop Buddy Memory Graph</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #070b14; color: #e5eefc; }
+    #app { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+    header { display: grid; grid-template-columns: auto minmax(220px, 520px) auto auto; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #1d2940; background: rgba(8, 13, 25, .96); }
+    h1 { margin: 0; font-size: 15px; letter-spacing: .02em; }
+    input, select, button { border: 1px solid #2a3852; border-radius: 9px; padding: 8px 10px; background: #101827; color: #e8f0ff; }
+    button { cursor: pointer; }
+    button:hover { border-color: #4c82b8; }
+    .stats { color: #91a4c4; font-size: 11px; white-space: nowrap; }
+    main { position: relative; min-height: 0; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    canvas.dragging { cursor: grabbing; }
+    aside { position: absolute; top: 14px; right: 14px; width: min(360px, calc(100vw - 28px)); max-height: calc(100% - 28px); overflow: auto; padding: 14px; border: 1px solid #2b3b58; border-radius: 14px; background: rgba(10, 17, 30, .94); box-shadow: 0 18px 48px rgba(0,0,0,.38); backdrop-filter: blur(14px); }
+    aside[hidden] { display: none; }
+    aside h2 { margin: 0 26px 8px 0; font-size: 15px; }
+    aside p { color: #c5d2e8; font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; color: #8fa5c7; font-size: 10px; }
+    .chip { border: 1px solid #30435f; border-radius: 999px; padding: 4px 7px; }
+    #close { position: absolute; right: 10px; top: 8px; border: 0; background: transparent; font-size: 18px; }
+    .legend { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid #22324d; border-radius: 10px; background: rgba(8, 13, 25, .82); color: #9db0cf; font-size: 10px; pointer-events: none; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+    .empty { position: absolute; inset: 0; display: grid; place-items: center; color: #8fa5c7; text-align: center; padding: 30px; }
+    @media (max-width: 760px) { header { grid-template-columns: 1fr 1fr; } h1 { grid-column: 1/-1; } .stats { white-space: normal; } }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Desktop Buddy Memory Graph</h1>
+    <input id="search" type="search" placeholder="Search memories and topics…" autocomplete="off" />
+    <select id="filter" aria-label="Filter graph">
+      <option value="all">Everything</option>
+      <option value="fact">Confirmed facts</option>
+      <option value="candidate">Needs review</option>
+      <option value="summary">Summaries</option>
+      <option value="topic">Topics</option>
+    </select>
+    <div class="stats" id="stats">Loading…</div>
+  </header>
+  <main>
+    <canvas id="graph"></canvas>
+    <div class="empty" id="empty" hidden>No memory nodes match this view.</div>
+    <aside id="detail" hidden>
+      <button id="close" aria-label="Close details">×</button>
+      <h2 id="detail-title"></h2>
+      <div class="meta" id="detail-meta"></div>
+      <p id="detail-content"></p>
+    </aside>
+    <div class="legend">
+      <span><i class="dot" style="background:#5ee38b"></i>fact</span>
+      <span><i class="dot" style="background:#f1c75b"></i>review</span>
+      <span><i class="dot" style="background:#aa8cff"></i>summary</span>
+      <span><i class="dot" style="background:#65b7ff"></i>topic</span>
+      <span>drag nodes · drag background to pan · wheel to zoom</span>
+    </div>
+  </main>
+</div>
+<script src="memory-graph-data.js"></script>
+<script>
+(() => {
+  const payload = window.DESKTOP_BUDDY_MEMORY_GRAPH || { nodes: [], edges: [], stats: {} };
+  const canvas = document.getElementById('graph');
+  const context = canvas.getContext('2d');
+  const search = document.getElementById('search');
+  const filter = document.getElementById('filter');
+  const stats = document.getElementById('stats');
+  const empty = document.getElementById('empty');
+  const detail = document.getElementById('detail');
+  const detailTitle = document.getElementById('detail-title');
+  const detailMeta = document.getElementById('detail-meta');
+  const detailContent = document.getElementById('detail-content');
+  document.getElementById('close').onclick = () => detail.hidden = true;
+
+  const palette = { fact: '#5ee38b', candidate: '#f1c75b', summary: '#aa8cff', topic: '#65b7ff' };
+  const nodes = payload.nodes.map((node, index) => ({
+    ...node,
+    x: Math.cos(index * 2.399963) * (80 + Math.sqrt(index) * 18),
+    y: Math.sin(index * 2.399963) * (80 + Math.sqrt(index) * 18),
+    vx: 0,
+    vy: 0,
+    visible: true,
+  }));
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  const edges = payload.edges.map(edge => ({ source: byId.get(edge.source), target: byId.get(edge.target) })).filter(edge => edge.source && edge.target);
+  let width = 1, height = 1, scale = 1, panX = 0, panY = 0, selected = null, dragged = null, panning = false, lastX = 0, lastY = 0, downX = 0, downY = 0, frame = 0, running = true;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width; height = rect.height;
+    canvas.width = Math.max(1, Math.floor(width * ratio));
+    canvas.height = Math.max(1, Math.floor(height * ratio));
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (!panX && !panY) { panX = width / 2; panY = height / 2; }
+  }
+
+  function applyFilter() {
+    const term = search.value.trim().toLowerCase();
+    const kind = filter.value;
+    const direct = new Set();
+    for (const node of nodes) {
+      const matchesKind = kind === 'all' || node.kind === kind;
+      const matchesText = !term || `${node.label} ${node.content}`.toLowerCase().includes(term);
+      node.visible = matchesKind && matchesText;
+      if (node.visible) direct.add(node.id);
+    }
+    if (term && kind === 'all') {
+      for (const edge of edges) {
+        if (direct.has(edge.source.id)) edge.target.visible = true;
+        if (direct.has(edge.target.id)) edge.source.visible = true;
+      }
+    }
+    const visibleNodes = nodes.filter(node => node.visible).length;
+    const visibleEdges = edges.filter(edge => edge.source.visible && edge.target.visible).length;
+    stats.textContent = `${visibleNodes} nodes · ${visibleEdges} links · generated ${new Date(payload.generatedAt || Date.now()).toLocaleString()}`;
+    empty.hidden = visibleNodes !== 0;
+    frame = 0; wake();
+  }
+
+  function simulate() {
+    const visible = nodes.filter(node => node.visible);
+    const visibleEdges = edges.filter(edge => edge.source.visible && edge.target.visible);
+    if (visible.length < 220) {
+      for (let i = 0; i < visible.length; i++) {
+        for (let j = i + 1; j < visible.length; j++) {
+          const a = visible[i], b = visible[j];
+          let dx = b.x - a.x, dy = b.y - a.y;
+          const distance2 = dx * dx + dy * dy + .01;
+          const force = Math.min(1.6, 900 / distance2);
+          const distance = Math.sqrt(distance2);
+          dx /= distance; dy /= distance;
+          a.vx -= dx * force; a.vy -= dy * force;
+          b.vx += dx * force; b.vy += dy * force;
+        }
+      }
+    }
+    for (const edge of visibleEdges) {
+      const dx = edge.target.x - edge.source.x, dy = edge.target.y - edge.source.y;
+      const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+      const desired = edge.target.kind === 'topic' ? 105 : 85;
+      const force = (distance - desired) * .004;
+      edge.source.vx += dx / distance * force; edge.source.vy += dy / distance * force;
+      edge.target.vx -= dx / distance * force; edge.target.vy -= dy / distance * force;
+    }
+    for (const node of visible) {
+      if (node === dragged) continue;
+      node.vx += -node.x * .0007; node.vy += -node.y * .0007;
+      node.vx *= .88; node.vy *= .88;
+      node.x += node.vx; node.y += node.vy;
+    }
+  }
+
+  function draw() {
+    frame++;
+    if (frame < 520 || dragged) simulate();
+    context.clearRect(0, 0, width, height);
+    context.save();
+    context.translate(panX, panY); context.scale(scale, scale);
+    context.lineWidth = 1 / scale;
+    for (const edge of edges) {
+      if (!edge.source.visible || !edge.target.visible) continue;
+      context.beginPath(); context.moveTo(edge.source.x, edge.source.y); context.lineTo(edge.target.x, edge.target.y);
+      context.strokeStyle = 'rgba(120, 151, 193, .22)'; context.stroke();
+    }
+    for (const node of nodes) {
+      if (!node.visible) continue;
+      const radius = node.kind === 'topic' ? 6 : 7 + Math.min(4, (node.importance || 1) * .35);
+      context.beginPath(); context.arc(node.x, node.y, radius, 0, Math.PI * 2);
+      context.fillStyle = palette[node.kind] || '#d7e3f7'; context.globalAlpha = node === selected ? 1 : .86; context.fill();
+      context.globalAlpha = 1;
+      if (node.pinned || node === selected) { context.lineWidth = 2 / scale; context.strokeStyle = node.pinned ? '#fff1a8' : '#ffffff'; context.stroke(); }
+      if (scale > .72 || node === selected) {
+        context.font = `${Math.max(9, 11 / Math.sqrt(scale))}px system-ui`;
+        context.fillStyle = 'rgba(226, 236, 252, .82)';
+        const label = node.label.length > 42 ? `${node.label.slice(0, 39)}…` : node.label;
+        context.fillText(label, node.x + radius + 4, node.y + 3);
+      }
+    }
+    context.restore();
+    if (frame < 520 || dragged || panning) requestAnimationFrame(draw);
+    else running = false;
+  }
+
+  function wake() {
+    if (running) return;
+    running = true; frame = 0; requestAnimationFrame(draw);
+  }
+
+  function worldPoint(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: (clientX - rect.left - panX) / scale, y: (clientY - rect.top - panY) / scale };
+  }
+  function hit(clientX, clientY) {
+    const point = worldPoint(clientX, clientY);
+    let best = null, bestDistance = Infinity;
+    for (const node of nodes) {
+      if (!node.visible) continue;
+      const dx = node.x - point.x, dy = node.y - point.y, distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 13 / Math.sqrt(scale) && distance < bestDistance) { best = node; bestDistance = distance; }
+    }
+    return best;
+  }
+  function showDetail(node) {
+    selected = node; detail.hidden = false; detailTitle.textContent = node.label;
+    detailMeta.innerHTML = `<span class="chip">${node.kind}</span><span class="chip">importance ${node.importance}</span>${node.pinned ? '<span class="chip">pinned</span>' : ''}<span class="chip">${new Date(node.updatedAt).toLocaleString()}</span>`;
+    detailContent.textContent = node.content;
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    canvas.setPointerCapture(event.pointerId); lastX = downX = event.clientX; lastY = downY = event.clientY;
+    dragged = hit(event.clientX, event.clientY); panning = !dragged; canvas.classList.add('dragging');
+    if (dragged) { dragged.vx = 0; dragged.vy = 0; }
+    wake();
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (dragged) { const point = worldPoint(event.clientX, event.clientY); dragged.x = point.x; dragged.y = point.y; }
+    else if (panning) { panX += event.clientX - lastX; panY += event.clientY - lastY; }
+    lastX = event.clientX; lastY = event.clientY; wake();
+  });
+  canvas.addEventListener('pointerup', event => {
+    const moved = Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY);
+    if (dragged && moved < 5) showDetail(dragged);
+    dragged = null; panning = false; canvas.classList.remove('dragging'); wake();
+  });
+  canvas.addEventListener('dblclick', event => { const node = hit(event.clientX, event.clientY); if (node) showDetail(node); });
+  canvas.addEventListener('wheel', event => {
+    event.preventDefault();
+    const before = worldPoint(event.clientX, event.clientY);
+    scale = Math.max(.18, Math.min(4, scale * Math.exp(-event.deltaY * .001)));
+    const rect = canvas.getBoundingClientRect();
+    panX = event.clientX - rect.left - before.x * scale; panY = event.clientY - rect.top - before.y * scale; wake();
+  }, { passive: false });
+  search.addEventListener('input', applyFilter); filter.addEventListener('change', applyFilter);
+  window.addEventListener('resize', resize);
+  resize(); applyFilter(); draw();
+})();
+</script>
+</body>
+</html>

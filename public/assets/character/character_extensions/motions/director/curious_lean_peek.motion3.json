@@ -1,0 +1,82 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 1.8,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.2,
+    "FadeOutTime": 0.3,
+    "CurveCount": 4,
+    "TotalSegmentCount": 8,
+    "TotalPointCount": 12,
+    "_note": "Lean forward/side, peek motion, eyes scan",
+    "_tuning_required": null
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        8,
+        0,
+        0.9,
+        12,
+        0,
+        1.8,
+        8
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        6,
+        0,
+        0.9,
+        8,
+        0,
+        1.8,
+        6
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.4,
+        0,
+        0.9,
+        0.6,
+        0,
+        1.8,
+        0.4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_BodyX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        4,
+        0,
+        0.9,
+        6,
+        0,
+        1.8,
+        4
+      ]
+    }
+  ]
+}

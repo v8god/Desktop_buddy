@@ -1,0 +1,27 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  clearScreen: false,
+
+  resolve: {
+    alias: {
+      "url": "E:/claude_tomb_Buddy/desktop-buddy/node_modules/url/url.js",
+    },
+  },
+
+  optimizeDeps: {
+    include: [
+      "pixi.js",
+      "pixi-live2d-display-advanced",
+      "pixi-live2d-display-advanced/cubism4",
+    ],
+  },
+
+  server: {
+    port: 1420,
+    strictPort: true,
+    watch: { ignored: ["**/src-tauri/**"] },
+  },
+});

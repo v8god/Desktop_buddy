@@ -1,0 +1,129 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 1.4,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.05,
+    "FadeOutTime": 0.3,
+    "CurveCount": 6,
+    "TotalSegmentCount": 17,
+    "TotalPointCount": 23,
+    "_note": "0.00 snap head | 0.15 arms cross | 0.30 stiffen | 0.50 stomp | 0.80 hold | 1.10 repeat tap",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.15,
+        -12,
+        0,
+        1.4,
+        -10
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.3,
+        -4,
+        0,
+        1.4,
+        -3
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_L1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.15,
+        0.5,
+        0,
+        0.3,
+        0.7,
+        0,
+        1.4,
+        0.7
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.15,
+        -0.5,
+        0,
+        0.3,
+        -0.7,
+        0,
+        1.4,
+        -0.7
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_Foot_L",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.5,
+        -0.4,
+        0,
+        0.8,
+        0,
+        0,
+        1.1,
+        -0.4,
+        0,
+        1.4,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_HipZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.5,
+        0.2,
+        0,
+        1.1,
+        0.2,
+        0,
+        1.4,
+        0
+      ]
+    }
+  ]
+}

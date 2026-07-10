@@ -1,0 +1,105 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 2.8,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.4,
+    "FadeOutTime": 0.4,
+    "CurveCount": 6,
+    "TotalSegmentCount": 9,
+    "TotalPointCount": 15,
+    "_note": "Head tilt, hand-to-chin illusion, slow eye movement",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        6,
+        0,
+        1.4,
+        8,
+        0,
+        2.8,
+        6
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        4,
+        0,
+        2.8,
+        4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -0.5,
+        0,
+        2.8,
+        -0.5
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R3",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -0.5,
+        0,
+        2.8,
+        -0.5
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.4,
+        0,
+        1.4,
+        0.6,
+        0,
+        2.8,
+        0.4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        -0.2,
+        0,
+        1.4,
+        0.2,
+        0,
+        2.8,
+        -0.2
+      ]
+    }
+  ]
+}

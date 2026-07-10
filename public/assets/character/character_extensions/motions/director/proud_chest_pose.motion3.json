@@ -1,0 +1,114 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 1.4,
+    "Fps": 30.0,
+    "Loop": false,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 0.15,
+    "FadeOutTime": 0.4,
+    "CurveCount": 6,
+    "TotalSegmentCount": 12,
+    "TotalPointCount": 18,
+    "_note": "Chest forward, chin up, one hand-on-hip feeling",
+    "_tuning_required": "UNTESTED RANGE: ArmPhysics/Hip/Foot/Shoulder/ChestZ values are conservative guesses (-1..1 or -10..10deg). Verify in Cubism Viewer or your renderer and clamp/rescale if the rig clips or looks wrong."
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        8,
+        0,
+        1.4,
+        6
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_ChestZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        0.5,
+        0,
+        1.4,
+        0.4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngle_HipUp",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        0.2,
+        0,
+        1.4,
+        0.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R1",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        -0.5,
+        0,
+        1.4,
+        -0.5
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamArmPhysics_R3",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0,
+        0,
+        0.4,
+        -0.6,
+        0,
+        1.4,
+        -0.6
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamCheek",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0.0,
+        0.2,
+        0,
+        0.6,
+        0.5,
+        0,
+        1.4,
+        0.4
+      ]
+    }
+  ]
+}

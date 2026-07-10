@@ -1,0 +1,3 @@
+# Optional Phase Beta.2 automatic multilingual speech recognition.
+# Install only when Auto multilingual input is wanted.
+faster-whisper>=1.1,<2

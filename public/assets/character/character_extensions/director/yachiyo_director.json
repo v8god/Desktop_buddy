@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "model": "yachiyo",
+  "settings": {
+    "gravityMode": "off",
+    "defaultIdle": "idle_neutral",
+    "useExternalProps": true
+  },
+  "states": {
+    "idle_neutral": {
+      "expression": "idle_neutral",
+      "motion": "neutral_idle_breath",
+      "motionFile": "character_extensions/motions/director/neutral_idle_breath.motion3.json",
+      "loop": true,
+      "props": []
+    },
+    "soft_smile": {
+      "expression": "soft_smile",
+      "motion": "soft_smile_gentle_sway",
+      "motionFile": "character_extensions/motions/director/soft_smile_gentle_sway.motion3.json",
+      "loop": true,
+      "props": [
+        "sparkles_small"
+      ]
+    },
+    "happy": {
+      "expression": "happy",
+      "motion": "happy_open_sway",
+      "motionFile": "character_extensions/motions/director/happy_open_sway.motion3.json",
+      "loop": true,
+      "props": [
+        "sparkles_small"
+      ]
+    },
+    "closed_eye_smile": {
+      "expression": "closed_eye_smile",
+      "motion": "closed_eye_smile_bounce",
+      "motionFile": "character_extensions/motions/director/closed_eye_smile_bounce.motion3.json",
+      "loop": false,
+      "props": [
+        "sparkles_small"
+      ]
+    },
+    "excited": {
+      "expression": "excited",
+      "motion": "excited_cheer_jump",
+      "motionFile": "character_extensions/motions/director/excited_cheer_jump.motion3.json",
+      "loop": false,
+      "props": [
+        "sparkles_big"
+      ]
+    },
+    "celebrate": {
+      "expression": "celebrate",
+      "motion": "celebrate_big_jump",
+      "motionFile": "character_extensions/motions/director/celebrate_big_jump.motion3.json",
+      "loop": false,
+      "props": [
+        "confetti",
+        "sparkles_big"
+      ]
+    },
+    "proud": {
+      "expression": "proud",
+      "motion": "proud_chest_pose",
+      "motionFile": "character_extensions/motions/director/proud_chest_pose.motion3.json",
+      "loop": false,
+      "props": [
+        "star_glow"
+      ]
+    },
+    "angry": {
+      "expression": "angry",
+      "motion": "angry_arms_cross_stomp",
+      "motionFile": "character_extensions/motions/director/angry_arms_cross_stomp.motion3.json",
+      "loop": true,
+      "props": [
+        "anger_mark"
+      ]
+    },
+    "annoyed": {
+      "expression": "annoyed",
+      "motion": "annoyed_side_turn_foot_tap",
+      "motionFile": "character_extensions/motions/director/annoyed_side_turn_foot_tap.motion3.json",
+      "loop": true,
+      "props": [
+        "irritation_mark"
+      ]
+    },
+    "sad": {
+      "expression": "sad",
+      "motion": "sad_shoulder_drop",
+      "motionFile": "character_extensions/motions/director/sad_shoulder_drop.motion3.json",
+      "loop": true,
+      "props": []
+    },
+    "crying": {
+      "expression": "crying",
+      "motion": "crying_shiver",
+      "motionFile": "character_extensions/motions/director/crying_shiver.motion3.json",
+      "loop": true,
+      "props": [
+        "tears"
+      ]
+    },
+    "tear_drop": {
+      "expression": "tear_drop",
+      "motion": "tear_drop_wipe",
+      "motionFile": "character_extensions/motions/director/tear_drop_wipe.motion3.json",
+      "loop": false,
+      "props": [
+        "tear_drop"
+      ]
+    },
+    "sleep": {
+      "expression": "sleep",
+      "motion": "sleep_curl_loop",
+      "motionFile": "character_extensions/motions/director/sleep_curl_loop.motion3.json",
+      "loop": true,
+      "props": [
+        "zzz"
+      ]
+    },
+    "sleepy": {
+      "expression": "sleepy",
+      "motion": "sleepy_head_nod",
+      "motionFile": "character_extensions/motions/director/sleepy_head_nod.motion3.json",
+      "loop": true,
+      "props": [
+        "zzz_small"
+      ]
+    },
+    "wake_up": {
+      "expression": "wake_up",
+      "motion": "wake_up_stretch",
+      "motionFile": "character_extensions/motions/director/wake_up_stretch.motion3.json",
+      "loop": false,
+      "props": []
+    },
+    "focused": {
+      "expression": "focused",
+      "motion": "focused_concentrate",
+      "motionFile": "character_extensions/motions/director/focused_concentrate.motion3.json",
+      "loop": true,
+      "props": []
+    },
+    "typing": {
+      "expression": "typing",
+      "motion": "typing_keyboard_loop",
+      "motionFile": "character_extensions/motions/director/typing_keyboard_loop.motion3.json",
+      "loop": true,
+      "props": [
+        "keyboard",
+        "typing_particles"
+      ]
+    },
+    "thinking": {
+      "expression": "thinking",
+      "motion": "thinking_chin_pose",
+      "motionFile": "character_extensions/motions/director/thinking_chin_pose.motion3.json",
+      "loop": true,
+      "props": [
+        "question_bubble"
+      ]
+    },
+    "curious": {
+      "expression": "curious",
+      "motion": "curious_lean_peek",
+      "motionFile": "character_extensions/motions/director/curious_lean_peek.motion3.json",
+      "loop": true,
+      "props": [
+        "question_mark"
+      ]
+    },
+    "surprised": {
+      "expression": "surprised",
+      "motion": "surprised_recoil",
+      "motionFile": "character_extensions/motions/director/surprised_recoil.motion3.json",
+      "loop": false,
+      "props": [
+        "exclamation_mark"
+      ]
+    },
+    "disgusted": {
+      "expression": "disgusted",
+      "motion": "disgusted_recoil",
+      "motionFile": "character_extensions/motions/director/disgusted_recoil.motion3.json",
+      "loop": false,
+      "props": [
+        "negative_mark"
+      ]
+    },
+    "embarrassed": {
+      "expression": "embarrassed",
+      "motion": "embarrassed_shy_sway",
+      "motionFile": "character_extensions/motions/director/embarrassed_shy_sway.motion3.json",
+      "loop": true,
+      "props": [
+        "blush_hearts"
+      ]
+    },
+    "notification": {
+      "expression": "notification",
+      "motion": "notification_alert_pop",
+      "motionFile": "character_extensions/motions/director/notification_alert_pop.motion3.json",
+      "loop": false,
+      "props": [
+        "bell",
+        "exclamation_mark"
+      ]
+    },
+    "friend_online": {
+      "expression": "friend_online",
+      "motion": "friend_online_wave",
+      "motionFile": "character_extensions/motions/director/friend_online_wave.motion3.json",
+      "loop": false,
+      "props": [
+        "online_ping"
+      ]
+    },
+    "ai_waiting": {
+      "expression": "ai_waiting",
+      "motion": "ai_waiting_think_loop",
+      "motionFile": "character_extensions/motions/director/ai_waiting_think_loop.motion3.json",
+      "loop": true,
+      "props": [
+        "loading_dots"
+      ]
+    },
+    "ai_completed": {
+      "expression": "ai_completed",
+      "motion": "ai_completed_success_bounce",
+      "motionFile": "character_extensions/motions/director/ai_completed_success_bounce.motion3.json",
+      "loop": false,
+      "props": [
+        "success_check",
+        "sparkles_big"
+      ]
+    },
+    "low_battery": {
+      "expression": "low_battery",
+      "motion": "low_battery_droop",
+      "motionFile": "character_extensions/motions/director/low_battery_droop.motion3.json",
+      "loop": true,
+      "props": [
+        "battery_low"
+      ]
+    },
+    "dragged": {
+      "expression": "dragged",
+      "motion": "dragged_air_flail",
+      "motionFile": "character_extensions/motions/director/dragged_air_flail.motion3.json",
+      "loop": true,
+      "props": []
+    },
+    "thrown": {
+      "expression": "thrown",
+      "motion": "thrown_tumble",
+      "motionFile": "character_extensions/motions/director/thrown_tumble.motion3.json",
+      "loop": false,
+      "props": [
+        "motion_blur"
+      ]
+    },
+    "dropped": {
+      "expression": "dragged",
+      "motion": "drop_plop_sit_recover",
+      "motionFile": "character_extensions/motions/director/drop_plop_sit_recover.motion3.json",
+      "loop": false,
+      "props": [
+        "impact_dust"
+      ]
+    }
+  },
+  "specialBehaviors": {
+    "typing": {
+      "showKeyboard": true,
+      "keyboardPlacement": "front lower body; tune x/y by model bounds",
+      "handPattern": "alternate left and right arm/hand movement every 0.15s"
+    },
+    "dragGravityOff": {
+      "onDrop": "stay at dropped position; play small settle motion"
+    },
+    "dragGravityOn": {
+      "onDrop": "fall to bottom of screen with acceleration; play thrown_tumble during fall; play drop_plop_sit_recover on floor impact"
+    }
+  }
+}

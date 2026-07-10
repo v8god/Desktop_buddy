@@ -1,0 +1,49 @@
+{
+	"Version": 3,
+	"Meta": {
+		"Duration": 1.0,
+		"Fps": 30.0,
+		"Loop": true,
+		"AreBeziersRestricted": true,
+		"CurveCount": 2,
+		"TotalSegmentCount": 4,
+		"TotalPointCount": 6,
+		"FadeInTime": 0.3,
+		"FadeOutTime": 0.3
+	},
+	"Curves": [
+		{
+			"Target": "Parameter",
+			"Id": "ParamEyeBallY",
+			"FadeInTime": -1.0,
+			"FadeOutTime": -1.0,
+			"Segments": [
+				0.0,
+				0.0,
+				0,
+				0.5,
+				-0.4,
+				0,
+				1.0,
+				0.0
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Id": "ParamAngleY",
+			"FadeInTime": -1.0,
+			"FadeOutTime": -1.0,
+			"Segments": [
+				0.0,
+				0.0,
+				0,
+				0.5,
+				-3.0,
+				0,
+				1.0,
+				0.0
+			]
+		}
+	],
+	"UserData": []
+}

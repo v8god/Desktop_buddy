@@ -1,0 +1,391 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "yachiyo.moc3",
+    "Textures": [
+      "yachiyo.2048/texture_00.png",
+      "yachiyo.2048/texture_01.png"
+    ],
+    "Physics": "yachiyo.physics3.json",
+    "DisplayInfo": "yachiyo.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "happy",
+        "File": "character_extensions/expressions/happy.exp3.json"
+      },
+      {
+        "Name": "soft_smile",
+        "File": "character_extensions/expressions/soft_smile.exp3.json"
+      },
+      {
+        "Name": "excited",
+        "File": "character_extensions/expressions/excited.exp3.json"
+      },
+      {
+        "Name": "celebrate",
+        "File": "character_extensions/expressions/celebrate.exp3.json"
+      },
+      {
+        "Name": "idle_neutral",
+        "File": "character_extensions/expressions/idle_neutral.exp3.json"
+      },
+      {
+        "Name": "curious",
+        "File": "character_extensions/expressions/curious.exp3.json"
+      },
+      {
+        "Name": "thinking",
+        "File": "character_extensions/expressions/thinking.exp3.json"
+      },
+      {
+        "Name": "focused",
+        "File": "character_extensions/expressions/focused.exp3.json"
+      },
+      {
+        "Name": "angry",
+        "File": "character_extensions/expressions/angry.exp3.json"
+      },
+      {
+        "Name": "annoyed",
+        "File": "character_extensions/expressions/annoyed.exp3.json"
+      },
+      {
+        "Name": "disgusted",
+        "File": "character_extensions/expressions/disgusted.exp3.json"
+      },
+      {
+        "Name": "sad",
+        "File": "character_extensions/expressions/sad.exp3.json"
+      },
+      {
+        "Name": "crying",
+        "File": "character_extensions/expressions/crying.exp3.json"
+      },
+      {
+        "Name": "embarrassed",
+        "File": "character_extensions/expressions/embarrassed.exp3.json"
+      },
+      {
+        "Name": "proud",
+        "File": "character_extensions/expressions/proud.exp3.json"
+      },
+      {
+        "Name": "surprised",
+        "File": "character_extensions/expressions/surprised.exp3.json"
+      },
+      {
+        "Name": "sleepy",
+        "File": "character_extensions/expressions/sleepy.exp3.json"
+      },
+      {
+        "Name": "sleep",
+        "File": "character_extensions/expressions/sleep.exp3.json"
+      },
+      {
+        "Name": "wake_up",
+        "File": "character_extensions/expressions/wake_up.exp3.json"
+      },
+      {
+        "Name": "notification",
+        "File": "character_extensions/expressions/notification.exp3.json"
+      },
+      {
+        "Name": "ai_waiting",
+        "File": "character_extensions/expressions/ai_waiting.exp3.json"
+      },
+      {
+        "Name": "ai_completed",
+        "File": "character_extensions/expressions/ai_completed.exp3.json"
+      },
+      {
+        "Name": "typing",
+        "File": "character_extensions/expressions/typing.exp3.json"
+      },
+      {
+        "Name": "dragged",
+        "File": "character_extensions/expressions/dragged.exp3.json"
+      },
+      {
+        "Name": "thrown",
+        "File": "character_extensions/expressions/thrown.exp3.json"
+      },
+      {
+        "Name": "low_battery",
+        "File": "character_extensions/expressions/low_battery.exp3.json"
+      },
+      {
+        "Name": "friend_online",
+        "File": "character_extensions/expressions/friend_online.exp3.json"
+      },
+      {
+        "Name": "closed_eye_smile",
+        "File": "character_extensions/expressions/closed_eye_smile.exp3.json"
+      },
+      {
+        "Name": "squint_xx",
+        "File": "character_extensions/expressions/squint_xx.exp3.json"
+      },
+      {
+        "Name": "tear_drop",
+        "File": "character_extensions/expressions/tear_drop.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "character_extensions/motions/idle_breathing.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/idle_headbob.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "Reactions": [
+        {
+          "File": "character_extensions/motions/reaction_nod.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/reaction_shake.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/reaction_surprised.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/reaction_tap.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/reaction_drag.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/reaction_drop.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "Sleep": [
+        {
+          "File": "character_extensions/motions/sleep_enter.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/sleep_loop.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/sleep_exit.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "AI": [
+        {
+          "File": "character_extensions/motions/ai_thinking_loop.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        },
+        {
+          "File": "character_extensions/motions/ai_complete_bounce.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "Celebrate": [
+        {
+          "File": "character_extensions/motions/celebrate_jump.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "Typing": [
+        {
+          "File": "character_extensions/motions/typing_look.motion3.json",
+          "FadeInTime": 0.5,
+          "FadeOutTime": 0.5
+        }
+      ],
+      "ExpressionActing": [
+        {
+          "File": "character_extensions/motions/director/neutral_idle_breath.motion3.json",
+          "FadeInTime": 1.0,
+          "FadeOutTime": 1.0
+        },
+        {
+          "File": "character_extensions/motions/director/soft_smile_gentle_sway.motion3.json",
+          "FadeInTime": 0.6,
+          "FadeOutTime": 0.6
+        },
+        {
+          "File": "character_extensions/motions/director/happy_open_sway.motion3.json",
+          "FadeInTime": 0.2,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/closed_eye_smile_bounce.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/excited_cheer_jump.motion3.json",
+          "FadeInTime": 0.05,
+          "FadeOutTime": 0.25
+        },
+        {
+          "File": "character_extensions/motions/director/celebrate_big_jump.motion3.json",
+          "FadeInTime": 0.05,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/proud_chest_pose.motion3.json",
+          "FadeInTime": 0.15,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/angry_arms_cross_stomp.motion3.json",
+          "FadeInTime": 0.05,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/annoyed_side_turn_foot_tap.motion3.json",
+          "FadeInTime": 0.2,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/sad_shoulder_drop.motion3.json",
+          "FadeInTime": 0.6,
+          "FadeOutTime": 0.6
+        },
+        {
+          "File": "character_extensions/motions/director/crying_shiver.motion3.json",
+          "FadeInTime": 0.2,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/tear_drop_wipe.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/sleepy_head_nod.motion3.json",
+          "FadeInTime": 0.4,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/sleep_curl_loop.motion3.json",
+          "FadeInTime": 0.8,
+          "FadeOutTime": 0.8
+        },
+        {
+          "File": "character_extensions/motions/director/wake_up_stretch.motion3.json",
+          "FadeInTime": 0.2,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/focused_concentrate.motion3.json",
+          "FadeInTime": 0.4,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/typing_keyboard_loop.motion3.json",
+          "FadeInTime": 0.15,
+          "FadeOutTime": 0.2
+        },
+        {
+          "File": "character_extensions/motions/director/thinking_chin_pose.motion3.json",
+          "FadeInTime": 0.4,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/curious_lean_peek.motion3.json",
+          "FadeInTime": 0.2,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/surprised_recoil.motion3.json",
+          "FadeInTime": 0.03,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/disgusted_recoil.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/embarrassed_shy_sway.motion3.json",
+          "FadeInTime": 0.4,
+          "FadeOutTime": 0.4
+        },
+        {
+          "File": "character_extensions/motions/director/notification_alert_pop.motion3.json",
+          "FadeInTime": 0.03,
+          "FadeOutTime": 0.25
+        },
+        {
+          "File": "character_extensions/motions/director/friend_online_wave.motion3.json",
+          "FadeInTime": 0.1,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/ai_waiting_think_loop.motion3.json",
+          "FadeInTime": 0.3,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/ai_completed_success_bounce.motion3.json",
+          "FadeInTime": 0.05,
+          "FadeOutTime": 0.3
+        },
+        {
+          "File": "character_extensions/motions/director/low_battery_droop.motion3.json",
+          "FadeInTime": 0.6,
+          "FadeOutTime": 0.6
+        },
+        {
+          "File": "character_extensions/motions/director/dragged_air_flail.motion3.json",
+          "FadeInTime": 0.05,
+          "FadeOutTime": 0.2
+        },
+        {
+          "File": "character_extensions/motions/director/thrown_tumble.motion3.json",
+          "FadeInTime": 0.0,
+          "FadeOutTime": 0.2
+        },
+        {
+          "File": "character_extensions/motions/director/drop_plop_sit_recover.motion3.json",
+          "FadeInTime": 0.0,
+          "FadeOutTime": 0.4
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": []
+    }
+  ],
+  "HitAreas": []
+}
