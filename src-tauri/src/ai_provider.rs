@@ -156,10 +156,19 @@ pub struct AiMessage {
     content: String,
 }
 
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AiImageAttachment {
+    media_type: String,
+    data_base64: String,
+    detail: Option<String>,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AiExecuteRequest {
     messages: Vec<AiMessage>,
+    images: Option<Vec<AiImageAttachment>>,
     preferred_provider_id: Option<String>,
     preferred_model: Option<String>,
     required_capabilities: Option<Vec<String>>,
@@ -549,7 +558,13 @@ pub async fn ai_provider_execute(
     if request.messages.is_empty() || request.messages.iter().all(|message| message.content.trim().is_empty()) {
         return Err("AI request has no message content.".to_string());
     }
-    let required_capabilities = request.required_capabilities.clone().unwrap_or_else(default_text_capabilities);
+    validate_image_attachments(request.images.as_deref())?;
+    let mut required_capabilities = request.required_capabilities.clone().unwrap_or_else(default_text_capabilities);
+    if request.images.as_ref().is_some_and(|images| !images.is_empty())
+        && !required_capabilities.iter().any(|capability| capability == "vision")
+    {
+        required_capabilities.push("vision".to_string());
+    }
     refresh_openrouter_usage_if_stale(&state).await;
     let (registry_snapshot, routing) = {
         let registry = state.registry.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
@@ -774,14 +789,28 @@ async fn execute_candidate(
 fn build_request_body(provider: &AiProviderConfig, model: &str, request: &AiExecuteRequest) -> Value {
     let temperature = request.temperature.unwrap_or(0.7);
     let max_tokens = request.max_output_tokens.unwrap_or(1024);
+    let images = request.images.as_deref().unwrap_or(&[]);
     match provider.protocol.as_str() {
         "google-gemini" => {
             let system = request.messages.iter().filter(|message| message.role == "system")
                 .map(|message| message.content.as_str()).collect::<Vec<_>>().join("\n\n");
-            let contents = request.messages.iter().filter(|message| message.role != "system").map(|message| {
+            let non_system = request.messages.iter().filter(|message| message.role != "system").collect::<Vec<_>>();
+            let last_user = non_system.iter().rposition(|message| message.role != "assistant");
+            let contents = non_system.iter().enumerate().map(|(index, message)| {
+                let mut parts = vec![json!({ "text": message.content.as_str() })];
+                if Some(index) == last_user {
+                    for image in images {
+                        parts.push(json!({
+                            "inlineData": {
+                                "mimeType": image.media_type.as_str(),
+                                "data": image.data_base64.as_str(),
+                            }
+                        }));
+                    }
+                }
                 json!({
                     "role": if message.role == "assistant" { "model" } else { "user" },
-                    "parts": [{ "text": message.content }]
+                    "parts": parts,
                 })
             }).collect::<Vec<_>>();
             let mut body = json!({
@@ -794,23 +823,88 @@ fn build_request_body(provider: &AiProviderConfig, model: &str, request: &AiExec
         "anthropic" => {
             let system = request.messages.iter().filter(|message| message.role == "system")
                 .map(|message| message.content.as_str()).collect::<Vec<_>>().join("\n\n");
-            let messages = request.messages.iter().filter(|message| message.role != "system")
-                .map(|message| json!({ "role": if message.role == "assistant" { "assistant" } else { "user" }, "content": message.content }))
-                .collect::<Vec<_>>();
+            let non_system = request.messages.iter().filter(|message| message.role != "system").collect::<Vec<_>>();
+            let last_user = non_system.iter().rposition(|message| message.role != "assistant");
+            let messages = non_system.iter().enumerate().map(|(index, message)| {
+                let role = if message.role == "assistant" { "assistant" } else { "user" };
+                if Some(index) == last_user && !images.is_empty() {
+                    let mut content = images.iter().map(|image| json!({
+                        "type": "image",
+                        "source": {
+                            "type": "base64",
+                            "media_type": image.media_type.as_str(),
+                            "data": image.data_base64.as_str(),
+                        }
+                    })).collect::<Vec<_>>();
+                    content.push(json!({ "type": "text", "text": message.content.as_str() }));
+                    json!({ "role": role, "content": content })
+                } else {
+                    json!({ "role": role, "content": message.content.as_str() })
+                }
+            }).collect::<Vec<_>>();
             json!({ "model": model, "system": system, "messages": messages, "max_tokens": max_tokens })
         }
         "simple-json" => {
             let prompt = request.messages.iter().map(|message| format!("{}: {}", message.role, message.content)).collect::<Vec<_>>().join("\n");
-            json!({ "model": model, "prompt": prompt, "messages": request.messages, "temperature": temperature, "max_tokens": max_tokens })
+            json!({ "model": model, "prompt": prompt, "messages": request.messages, "images": images, "temperature": temperature, "max_tokens": max_tokens })
         }
-        _ => json!({
-            "model": model,
-            "messages": request.messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": false
-        }),
+        _ => {
+            if images.is_empty() {
+                json!({
+                    "model": model,
+                    "messages": request.messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                    "stream": false
+                })
+            } else {
+                let last_user = request.messages.iter().rposition(|message| message.role == "user");
+                let messages = request.messages.iter().enumerate().map(|(index, message)| {
+                    if Some(index) == last_user {
+                        let mut content = vec![json!({ "type": "text", "text": message.content.as_str() })];
+                        for image in images {
+                            content.push(json!({
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": format!("data:{};base64,{}", image.media_type.as_str(), image.data_base64.as_str()),
+                                    "detail": image.detail.as_deref().unwrap_or("auto"),
+                                }
+                            }));
+                        }
+                        json!({ "role": message.role.as_str(), "content": content })
+                    } else {
+                        json!({ "role": message.role.as_str(), "content": message.content.as_str() })
+                    }
+                }).collect::<Vec<_>>();
+                json!({
+                    "model": model,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                    "stream": false
+                })
+            }
+        }
     }
+}
+
+fn validate_image_attachments(images: Option<&[AiImageAttachment]>) -> Result<(), String> {
+    let Some(images) = images else { return Ok(()); };
+    if images.len() > 2 {
+        return Err("AI requests may include at most two images.".to_string());
+    }
+    for image in images {
+        if !matches!(image.media_type.as_str(), "image/png" | "image/jpeg") {
+            return Err("Only PNG and JPEG AI image attachments are supported.".to_string());
+        }
+        if image.data_base64.trim().is_empty() || image.data_base64.len() > 10 * 1024 * 1024 {
+            return Err("An AI image attachment was empty or exceeded the in-memory safety limit.".to_string());
+        }
+        if image.detail.as_deref().is_some_and(|detail| !matches!(detail, "auto" | "low" | "high")) {
+            return Err("AI image detail must be auto, low, or high.".to_string());
+        }
+    }
+    Ok(())
 }
 
 fn chat_url(provider: &AiProviderConfig, model: &str) -> String {
@@ -897,6 +991,7 @@ async fn test_provider_connection(client: &Client, provider: &AiProviderConfig, 
     } else {
         let request = AiExecuteRequest {
             messages: vec![AiMessage { role: "user".to_string(), content: "Reply only with OK".to_string() }],
+            images: None,
             preferred_provider_id: Some(provider.id.clone()),
             preferred_model: None,
             required_capabilities: Some(vec!["text".to_string()]),

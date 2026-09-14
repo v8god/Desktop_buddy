@@ -105,8 +105,15 @@ export interface AIMessage {
   readonly content: string;
 }
 
+export interface AIImageAttachment {
+  readonly mediaType: "image/png" | "image/jpeg";
+  readonly dataBase64: string;
+  readonly detail?: "auto" | "low" | "high";
+}
+
 export interface AIExecuteRequest {
   readonly messages: readonly AIMessage[];
+  readonly images?: readonly AIImageAttachment[];
   readonly preferredProviderId?: string;
   readonly preferredModel?: string;
   readonly requiredCapabilities?: readonly string[];

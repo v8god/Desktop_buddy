@@ -1,0 +1,136 @@
+import type {
+  CompanionEngineSnapshot,
+  CompanionEventType,
+  CompanionPreferences,
+} from "../../epsilon/models/CompanionTypes";
+
+interface CompanionPanelProps {
+  readonly snapshot: CompanionEngineSnapshot;
+  readonly preferences: CompanionPreferences;
+  readonly onChange: (preferences: CompanionPreferences) => void;
+  readonly onTestEvent: (event: CompanionEventType) => void;
+}
+
+const TEST_EVENTS: readonly CompanionEventType[] = [
+  "battery-low",
+  "laptop-unplugged",
+  "wifi-disconnected",
+  "long-idle",
+  "typing-long",
+  "midnight",
+  "lunch-time",
+  "compile-finished",
+  "download-completed",
+  "notification-received",
+  "ambient-animation",
+  "application-context",
+];
+
+export function CompanionPanel({ snapshot, preferences, onChange, onTestEvent }: CompanionPanelProps) {
+  const patch = (next: Partial<CompanionPreferences>) => onChange({ ...preferences, ...next });
+  const awareness = snapshot.awareness;
+  return (
+    <div className="quick-panel-content quick-companion">
+      <ToggleRow
+        label="Enable Companion Mode"
+        description="Allow the context engine to choose occasional comments and silent reactions."
+        checked={preferences.enabled}
+        onChange={enabled => patch({ enabled })}
+      />
+
+      <label className="quick-select-row">
+        <span><strong>Conversation frequency</strong><small>Controls the minimum spacing between spontaneous comments.</small></span>
+        <select value={preferences.conversationFrequency} onChange={event => patch({ conversationFrequency: event.target.value as CompanionPreferences["conversationFrequency"] })}>
+          <option value="quiet">Quiet</option><option value="balanced">Balanced</option><option value="chatty">Chatty</option>
+        </select>
+      </label>
+      <NumberRow label="Idle timer" description="Minutes before a long-idle context is eligible." value={preferences.idleTimerMinutes} minimum={2} maximum={180} suffix=" min" onChange={idleTimerMinutes => patch({ idleTimerMinutes })} />
+      <NumberRow label="Max comments/hour" description="Silent reactions do not use this allowance." value={preferences.maxCommentsPerHour} minimum={0} maximum={20} onChange={maxCommentsPerHour => patch({ maxCommentsPerHour })} />
+      <label className="quick-select-row">
+        <span><strong>Relationship style</strong><small>Shapes Companion wording without replacing the Phase 8 personality.</small></span>
+        <select value={preferences.relationshipStyle} onChange={event => patch({ relationshipStyle: event.target.value as CompanionPreferences["relationshipStyle"] })}>
+          <option value="supportive">Supportive</option><option value="playful">Playful</option><option value="direct">Direct</option><option value="calm">Calm</option>
+        </select>
+      </label>
+
+      <RangeRow label="Sarcasm" value={preferences.sarcasmLevel} onChange={sarcasmLevel => patch({ sarcasmLevel })} />
+      <RangeRow label="Teasing" value={preferences.teasingLevel} onChange={teasingLevel => patch({ teasingLevel })} />
+      <RangeRow label="Caring" value={preferences.caringLevel} onChange={caringLevel => patch({ caringLevel })} />
+      <RangeRow label="Anger" value={preferences.angerLevel} onChange={angerLevel => patch({ angerLevel })} />
+      <NumberRow label="Random animation frequency" description="0 disables ambient silent reactions." value={preferences.randomAnimationFrequencyMinutes} minimum={0} maximum={120} suffix=" min" onChange={randomAnimationFrequencyMinutes => patch({ randomAnimationFrequencyMinutes })} />
+
+      <section className="companion-section">
+        <h4>Desktop awareness and privacy</h4>
+        <ToggleRow label="Screen awareness" description="Master switch for app and permitted window context." checked={preferences.screenAwarenessEnabled} onChange={screenAwarenessEnabled => patch({ screenAwarenessEnabled })} />
+        <label className="quick-select-row">
+          <span><strong>Privacy rule</strong><small>Application-only never keeps the foreground window title.</small></span>
+          <select value={preferences.privacyMode} onChange={event => patch({ privacyMode: event.target.value as CompanionPreferences["privacyMode"] })}>
+            <option value="app-only">Application name only</option><option value="window-titles">Allow window titles locally</option><option value="paused">Pause awareness</option>
+          </select>
+        </label>
+        <ToggleRow label="Observe active application" description="Read the foreground process name." checked={preferences.observeApplication} onChange={observeApplication => patch({ observeApplication })} />
+        <ToggleRow label="Observe window titles" description="Works only with the Window titles privacy rule." checked={preferences.observeWindowTitles} onChange={observeWindowTitles => patch({ observeWindowTitles })} />
+        <ToggleRow label="Observe activity" description="Uses idle and typing activity only; typed content is not recorded." checked={preferences.observeActivity} onChange={observeActivity => patch({ observeActivity })} />
+        <ToggleRow label="Observe battery" description="Read battery percentage and charging state." checked={preferences.observeBattery} onChange={observeBattery => patch({ observeBattery })} />
+        <ToggleRow label="Observe Wi-Fi" description="Read connected or disconnected state and SSID locally." checked={preferences.observeConnectivity} onChange={observeConnectivity => patch({ observeConnectivity })} />
+        <ToggleRow label="Observe notifications" description="Covers Desktop Buddy events; OS-wide capture remains a later Epsilon increment." checked={preferences.observeNotifications} onChange={observeNotifications => patch({ observeNotifications })} />
+      </section>
+
+      <section className="companion-section">
+        <h4>Context intelligence</h4>
+        <ToggleRow label="Application context reactions" description="After staying in an app, allow one low-priority contextual reaction." checked={preferences.applicationContextReactionsEnabled} onChange={applicationContextReactionsEnabled => patch({ applicationContextReactionsEnabled })} />
+        <NumberRow label="Application context delay" description="How long the same context must stay active before it is eligible." value={preferences.applicationContextDelayMinutes} minimum={1} maximum={120} suffix=" min" onChange={applicationContextDelayMinutes => patch({ applicationContextDelayMinutes })} />
+        <ToggleRow label="AI context wording" description="Use the configured AI route only when local reactions are insufficient." checked={preferences.aiContextEnabled} onChange={aiContextEnabled => patch({ aiContextEnabled })} />
+        <NumberRow label="Max AI comments/hour" description="A separate token-saving limit for contextual AI remarks." value={preferences.aiContextMaxPerHour} minimum={0} maximum={10} onChange={aiContextMaxPerHour => patch({ aiContextMaxPerHour })} />
+        <ToggleRow label="Relationship memory" description="Use only relevant confirmed Phase 8 facts; unrelated memories are excluded." checked={preferences.relationshipMemoryEnabled} onChange={relationshipMemoryEnabled => patch({ relationshipMemoryEnabled })} />
+        <ToggleRow label="Share permitted window titles with AI" description="Off by default. Requires both Window titles privacy and Observe window titles." checked={preferences.shareWindowTitlesWithAI} onChange={shareWindowTitlesWithAI => patch({ shareWindowTitlesWithAI })} />
+      </section>
+
+      <section className="companion-section">
+        <h4>Silent hours and sleep</h4>
+        <ToggleRow label="Silent hours" description="Suppress spontaneous reactions during the selected period." checked={preferences.silentHoursEnabled} onChange={silentHoursEnabled => patch({ silentHoursEnabled })} />
+        <div className="companion-time-grid">
+          <label><span>Start</span><input type="time" value={preferences.silentHoursStart} onChange={event => patch({ silentHoursStart: event.target.value })} /></label>
+          <label><span>End</span><input type="time" value={preferences.silentHoursEnd} onChange={event => patch({ silentHoursEnd: event.target.value })} /></label>
+        </div>
+        <ToggleRow label="Sleep mode" description="Stops Companion reactions until disabled." checked={preferences.sleepMode} onChange={sleepMode => patch({ sleepMode })} />
+      </section>
+
+      <section className="companion-section companion-status" aria-live="polite">
+        <h4>Live awareness</h4>
+        <div><span>Application</span><strong>{awareness.activeApplication ?? "private / unavailable"}</strong></div>
+        <div><span>Type</span><strong>{awareness.applicationType}</strong></div>
+        <div><span>Window</span><strong>{awareness.activeWindowTitle ?? "not captured"}</strong></div>
+        <div><span>Battery</span><strong>{awareness.batteryPercent === null ? "unknown" : `${awareness.batteryPercent}%${awareness.charging ? " · charging" : ""}`}</strong></div>
+        <div><span>Wi-Fi</span><strong>{awareness.wifiConnected === null ? "unknown" : awareness.wifiConnected ? awareness.wifiName ?? "connected" : "disconnected"}</strong></div>
+        <div><span>Activity</span><strong>{awareness.keyboardActive ? "typing" : awareness.mouseActive ? "mouse" : `${Math.round(awareness.idleMs / 1000)}s idle`}</strong></div>
+        <div><span>Comments this hour</span><strong>{snapshot.commentsThisHour} / {preferences.maxCommentsPerHour}</strong></div>
+        <div><span>AI context this hour</span><strong>{snapshot.aiCommentsThisHour} / {preferences.aiContextMaxPerHour}</strong></div>
+        <div><span>Context engine</span><strong>{snapshot.intelligenceBusy ? "working" : "ready"}</strong></div>
+        <div><span>Last source</span><strong>{snapshot.lastReaction?.source ?? "none"}</strong></div>
+        {snapshot.lastSuppressedReason && <p className="companion-muted">Last suppression: {snapshot.lastSuppressedReason}</p>}
+        {snapshot.lastIntelligenceError && <p className="companion-muted">Context intelligence: {snapshot.lastIntelligenceError}</p>}
+        {awareness.lastNativeError && <p className="companion-muted">Native awareness: {awareness.lastNativeError}</p>}
+      </section>
+
+      <section className="companion-section">
+        <h4>Epsilon test events</h4>
+        <div className="companion-test-grid">
+          {TEST_EVENTS.map(event => <button type="button" key={event} onClick={() => onTestEvent(event)}>{event.replace(/-/g, " ")}</button>)}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ToggleRow({ label, description, checked, onChange }: { readonly label: string; readonly description: string; readonly checked: boolean; readonly onChange: (checked: boolean) => void }) {
+  return <label className="quick-toggle-row"><span><strong>{label}</strong><small>{description}</small></span><input type="checkbox" checked={checked} onChange={event => onChange(event.target.checked)} /><i aria-hidden="true" /></label>;
+}
+
+function RangeRow({ label, value, onChange }: { readonly label: string; readonly value: number; readonly onChange: (value: number) => void }) {
+  return <label className="companion-range-row"><span><strong>{label}</strong><small>{value}%</small></span><input type="range" min={0} max={100} step={5} value={value} onChange={event => onChange(Number(event.target.value))} /></label>;
+}
+
+function NumberRow({ label, description, value, minimum, maximum, suffix = "", onChange }: { readonly label: string; readonly description: string; readonly value: number; readonly minimum: number; readonly maximum: number; readonly suffix?: string; readonly onChange: (value: number) => void }) {
+  return <label className="quick-select-row"><span><strong>{label}</strong><small>{description}</small></span><span className="companion-number"><input type="number" min={minimum} max={maximum} value={value} onChange={event => onChange(Math.max(minimum, Math.min(maximum, Number(event.target.value))))} />{suffix}</span></label>;
+}

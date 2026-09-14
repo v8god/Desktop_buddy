@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { MemoryCaptureMode } from "../../services/preferences/BuddyPreferenceStore";
 
-export type RadialActionId = "talk" | "voice" | "memory" | "tasks" | "personality" | "security" | "settings";
+export type RadialActionId = "talk" | "voice" | "memory" | "tasks" | "personality" | "security" | "settings" | "companion";
 
 interface CharacterRadialMenuProps {
   readonly open: boolean;
@@ -20,7 +20,35 @@ interface RadialItem {
   readonly angleDegrees: number;
 }
 
-const RADIUS = 116;
+const LEGACY_RADIUS = 116;
+const EXPANDED_RADIUS = 132;
+const MAX_ITEMS_PER_RING = 8;
+const RING_GAP = 88;
+
+interface RadialPlacement {
+  readonly angleDegrees: number;
+  readonly radius: number;
+}
+
+function radialPlacement(
+  index: number,
+  totalItems: number,
+  legacyAngleDegrees: number,
+): RadialPlacement {
+  if (totalItems <= 7) {
+    return { angleDegrees: legacyAngleDegrees, radius: LEGACY_RADIUS };
+  }
+
+  const ringIndex = Math.floor(index / MAX_ITEMS_PER_RING);
+  const ringStart = ringIndex * MAX_ITEMS_PER_RING;
+  const itemsInRing = Math.min(MAX_ITEMS_PER_RING, totalItems - ringStart);
+  const indexInRing = index - ringStart;
+
+  return {
+    angleDegrees: -90 + (indexInRing * 360) / itemsInRing,
+    radius: EXPANDED_RADIUS + ringIndex * RING_GAP,
+  };
+}
 
 export function CharacterRadialMenu({
   open,
@@ -51,6 +79,7 @@ export function CharacterRadialMenu({
       icon: memoryMode === "private" ? "◇" : "◆",
       angleDegrees: 219,
     },
+    { id: "companion", label: "Companion", icon: "☼", angleDegrees: 244 },
   ];
 
   return (
@@ -64,10 +93,11 @@ export function CharacterRadialMenu({
     >
       <div className="radial-menu-core" aria-hidden="true">•••</div>
       {items.map((item, index) => {
-        const angle = (item.angleDegrees * Math.PI) / 180;
-        const style = {
-          "--radial-x": `${Math.cos(angle) * RADIUS}px`,
-          "--radial-y": `${Math.sin(angle) * RADIUS}px`,
+        const placement = radialPlacement(index, items.length, item.angleDegrees);
+      const angle = (placement.angleDegrees * Math.PI) / 180;
+      const style = {
+        "--radial-x": `${Math.cos(angle) * placement.radius}px`,
+        "--radial-y": `${Math.sin(angle) * placement.radius}px`,
           "--radial-delay": `${index * 35}ms`,
         } as CSSProperties;
 

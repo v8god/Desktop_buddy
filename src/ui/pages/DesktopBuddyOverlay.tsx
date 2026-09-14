@@ -23,6 +23,14 @@ import {
   type KeyboardDetectorStatus,
 } from "../../services/desktop-hooks/GlobalKeyboardActivityMonitor";
 import { SystemIdleMonitor } from "../../services/desktop-hooks/SystemIdleMonitor";
+import { CompanionEngine } from "../../epsilon/services/CompanionEngine";
+import { ProviderAIContextGenerator } from "../../epsilon/services/AIContextGenerator";
+import { ProviderScreenContextAnalyzer } from "../../epsilon/services/ScreenContextAnalyzer";
+import { buildCompanionRoleSystemContext } from "../../epsilon/config/CompanionRoleCatalog";
+import { MemoryServiceRelationshipAdapter } from "../../epsilon/services/RelationshipMemoryAdapter";
+import { loadCompanionPreferences, saveCompanionPreferences } from "../../epsilon/services/CompanionPreferenceStore";
+import type { CompanionEngineSnapshot, CompanionEventType, CompanionPreferences, CompanionReaction } from "../../epsilon/models/CompanionTypes";
+import { COMPANION_SPEECH_TTL_MS, companionReactionDirective, companionVoiceEmotion, emitCompanionAnimation } from "../../epsilon/services/CompanionReactionBridge";
 import { VoiceConversationController } from "../../services/voice-manager/VoiceConversationController";
 import { MemoryAwareVoiceAgent } from "../../memory/agents/MemoryAwareVoiceAgent";
 import { MemoryService } from "../../memory/services/MemoryService";
@@ -93,6 +101,10 @@ export default function DesktopBuddyOverlay() {
   const pushToTalkReleasePendingRef = useRef(false);
   const pushToTalkSuppressedRef = useRef(false);
   const keyboardTypingRef = useRef(false);
+  const lastCompanionReactionRef = useRef<string | null>(null);
+  const lastEpsilonTaskEventRef = useRef<string | null>(null);
+  const pendingCompanionSpeechRef = useRef<CompanionReaction | null>(null);
+  const companionSpeechInFlightRef = useRef(false);
   const characterService = useMemo(() => createCharacterSystem(), []);
   const animationEngine = useMemo(
     () => new DesktopBuddyAnimationEngine(characterService),
@@ -106,6 +118,22 @@ export default function DesktopBuddyOverlay() {
   const keyboardMonitor = useMemo(() => new GlobalKeyboardActivityMonitor(), []);
   const memoryService = useMemo(() => new MemoryService(), []);
   const aiProviderService = useMemo(() => new AIProviderService(), []);
+  const relationshipMemoryAdapter = useMemo(
+    () => new MemoryServiceRelationshipAdapter(memoryService),
+    [memoryService],
+  );
+  const aiContextGenerator = useMemo(
+    () => new ProviderAIContextGenerator(aiProviderService),
+    [aiProviderService],
+  );
+  const screenContextAnalyzer = useMemo(
+    () => new ProviderScreenContextAnalyzer(aiProviderService),
+    [aiProviderService],
+  );
+  const companionEngine = useMemo(
+    () => new CompanionEngine(loadCompanionPreferences(), { aiContextGenerator, relationshipMemoryAdapter, screenContextAnalyzer }),
+    [aiContextGenerator, relationshipMemoryAdapter, screenContextAnalyzer],
+  );
   const taskService = useMemo(() => new TaskService(), []);
   const agentSecretStore = useMemo<AgentSecretStore>(() => ({
     has: () => false,
@@ -137,6 +165,8 @@ export default function DesktopBuddyOverlay() {
   const [idleStage, setIdleStage] = useState<IdleStage>("active");
   const [error, setError] = useState<string | null>(null);
   const [preferences, setPreferences] = useState<BuddyPreferences>(() => loadBuddyPreferences());
+  const [companionPreferences, setCompanionPreferences] = useState<CompanionPreferences>(() => loadCompanionPreferences());
+  const [companionSnapshot, setCompanionSnapshot] = useState<CompanionEngineSnapshot>(() => companionEngine.getSnapshot());
   const [radialOpen, setRadialOpen] = useState(false);
   const [radialCenter, setRadialCenter] = useState<MenuCenter>(DEFAULT_MENU_CENTER);
   const [activeAction, setActiveAction] = useState<RadialActionId | null>(null);
@@ -195,10 +225,14 @@ export default function DesktopBuddyOverlay() {
     noSpeechPromptEnabled: preferences.voiceNoSpeechPromptEnabled,
     noSpeechRetryLimit: preferences.voiceNoSpeechRetryLimit,
     noSpeechTimeoutMs: preferences.voiceNoSpeechTimeoutMs,
-    personalityContext: personalityService.buildSystemContext(personalitySnapshot.profile),
+    personalityContext: [
+      personalityService.buildSystemContext(personalitySnapshot.profile),
+      companionPreferences.enabled ? buildCompanionRoleSystemContext(companionPreferences, preferredGender) : "",
+    ].filter(Boolean).join("\n\n"),
   }), [
     personalityService,
     personalitySnapshot.profile,
+    companionPreferences,
     preferredGender,
     preferences.casualStopCommandsEnabled,
     preferences.edgeFallbackSource,
@@ -242,6 +276,7 @@ export default function DesktopBuddyOverlay() {
       setActiveState(payload.snapshot.activeState);
       idleMonitor.start(change => {
         setIdleStage(change.stage);
+        companionEngine.updateIdleMs(change.idleMs);
         animationEngine.emit("user:idle-stage-changed", change);
       });
     });
@@ -338,11 +373,104 @@ export default function DesktopBuddyOverlay() {
     animationEngine,
     character,
     characterService,
+    companionEngine,
     cursorTracker,
     idleMonitor,
     keyboardMonitor,
     windowService,
   ]);
+
+  useEffect(() => {
+    const unsubscribe = companionEngine.subscribe(setCompanionSnapshot);
+    companionEngine.start();
+    return () => {
+      unsubscribe();
+      companionEngine.dispose();
+    };
+  }, [companionEngine]);
+
+  useEffect(() => {
+    saveCompanionPreferences(companionPreferences);
+    companionEngine.updatePreferences(companionPreferences);
+  }, [companionEngine, companionPreferences]);
+
+  useEffect(() => {
+    companionEngine.updateCharacterGender(preferredGender);
+  }, [companionEngine, preferredGender]);
+
+  useEffect(() => {
+    companionEngine.updateKeyboardActivity(keyboardStatus.typing);
+  }, [companionEngine, keyboardStatus.typing]);
+
+  useEffect(() => {
+    const reaction = companionSnapshot.lastReaction;
+    if (!reaction || lastCompanionReactionRef.current === reaction.id) return;
+    lastCompanionReactionRef.current = reaction.id;
+    emitCompanionAnimation(animationEngine, reaction);
+    if (reaction.text) {
+      showToast(reaction.text);
+      if (reaction.delivery === "comment") pendingCompanionSpeechRef.current = reaction;
+    }
+  }, [animationEngine, companionSnapshot.lastReaction]);
+
+  useEffect(() => {
+    const reaction = pendingCompanionSpeechRef.current;
+    if (!reaction || !reaction.text || companionSpeechInFlightRef.current) return;
+    if (Date.now() - reaction.createdAtMs > COMPANION_SPEECH_TTL_MS) {
+      pendingCompanionSpeechRef.current = null;
+      return;
+    }
+    if (!preferences.voiceEnabled) {
+      pendingCompanionSpeechRef.current = null;
+      return;
+    }
+    if (
+      voiceSnapshot.phase !== "idle" ||
+      voiceSnapshot.continuousSessionActive ||
+      voiceSnapshot.pushToTalkArmed
+    ) {
+      return;
+    }
+
+    companionSpeechInFlightRef.current = true;
+    const reactionId = reaction.id;
+    void voiceController.speakCompanionMessage(
+      reaction.text,
+      companionVoiceEmotion(reaction.emotion),
+      voiceOptions,
+      companionReactionDirective(reaction),
+    ).then(started => {
+      if (started && pendingCompanionSpeechRef.current?.id === reactionId) {
+        pendingCompanionSpeechRef.current = null;
+      }
+    }).catch(caught => {
+      setError(caught instanceof Error ? caught.message : String(caught));
+    }).finally(() => {
+      companionSpeechInFlightRef.current = false;
+    });
+  }, [
+    preferences.voiceEnabled,
+    voiceController,
+    voiceOptions,
+    voiceSnapshot.continuousSessionActive,
+    voiceSnapshot.phase,
+    voiceSnapshot.pushToTalkArmed,
+  ]);
+
+  useEffect(() => {
+    const event = taskSnapshot.lastEvent;
+    if (!event || event.id === lastEpsilonTaskEventRef.current) return;
+    lastEpsilonTaskEventRef.current = event.id;
+    const task = taskSnapshot.tasks.find(candidate => candidate.id === event.taskId);
+    if (!task) return;
+    if (event.eventType === "task.waiting-for-user" && companionPreferences.observeNotifications) {
+      companionEngine.ingestExternalEvent("notification-received", `${task.title} needs approval`);
+      return;
+    }
+    if (event.eventType !== "task.completed") return;
+    if (!/\b(?:compile|build|bundle|validate|check)\b/iu.test(task.title)) return;
+    companionEngine.ingestExternalEvent("compile-finished", task.title);
+  }, [companionEngine, companionPreferences.observeNotifications, taskSnapshot.lastEvent, taskSnapshot.tasks]);
 
   useEffect(() => {
     const unsubscribe = voiceController.subscribe(setVoiceSnapshot);
@@ -1306,6 +1434,12 @@ export default function DesktopBuddyOverlay() {
         onStopLocalVoiceEngine={() => voiceController.stopLocalVoiceEngine()}
         onInstallPiperVoice={id => voiceController.installPiperVoice(id)}
         onRefreshEdgeVoices={() => voiceController.refreshEdgeVoices()}
+        companionSnapshot={companionSnapshot}
+        companionPreferences={companionPreferences}
+        onCompanionPreferencesChange={setCompanionPreferences}
+        onCompanionTestEvent={(event: CompanionEventType) => companionEngine.triggerTestEvent(event)}
+        onCompanionCaptureScreen={() => companionEngine.captureActiveWindowContext(true)}
+        onCompanionClearScreen={() => companionEngine.clearActiveWindowContext()}
         onPreferencesChange={setPreferences}
         onClose={() => closeInteractionUi()}
       />

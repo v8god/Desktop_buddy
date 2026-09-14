@@ -1,7 +1,6 @@
 import { FunctionAgentConnector } from "../connectors/FunctionAgentConnector";
 import { InMemoryAgentSecretStore } from "../config/AgentConfigurationBoundary";
 import { createAgentSystem } from "../createAgentSystem";
-import type { AgentStreamEvent } from "../models/AgentTypes";
 import { DeterministicTaskDecomposer } from "../planning/DeterministicTaskDecomposer";
 
 export async function runMultiAgentCoordinatorSelfTest(): Promise<{

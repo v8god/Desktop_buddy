@@ -1,0 +1,26 @@
+import type { CompanionPreferences } from "../models/CompanionTypes";
+
+export const DEFAULT_COMPANION_PREFERENCES: CompanionPreferences = {
+  enabled: false,
+  conversationFrequency: "balanced",
+  idleTimerMinutes: 15,
+  maxCommentsPerHour: 4,
+  relationshipStyle: "supportive",
+  sarcasmLevel: 15,
+  teasingLevel: 20,
+  caringLevel: 70,
+  angerLevel: 5,
+  randomAnimationFrequencyMinutes: 12,
+  screenAwarenessEnabled: true,
+  privacyMode: "app-only",
+  observeApplication: true,
+  observeWindowTitles: false,
+  observeBattery: true,
+  observeConnectivity: true,
+  observeActivity: true,
+  observeNotifications: true,
+  silentHoursEnabled: true,
+  silentHoursStart: "22:30",
+  silentHoursEnd: "07:00",
+  sleepMode: false,
+};

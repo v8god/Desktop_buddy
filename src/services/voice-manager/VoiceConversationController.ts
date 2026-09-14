@@ -295,7 +295,53 @@ export class VoiceConversationController {
     await this.restartResponse(options);
   }
 
-  pauseSpeaking(): void {
+ 
+  /**
+   * Speaks a low-priority proactive Companion line through the currently
+   * selected voice pipeline. It never interrupts listening, thinking, an
+   * existing reply, push-to-talk, or a continuous conversation. User actions
+   * still win because startListening/submitText cancel this playback normally.
+   */
+  async speakCompanionMessage(
+    text: string,
+    emotion: VoiceResponseEmotion,
+    options: VoiceConversationOptions,
+    reaction: CharacterReactionDirective | null = null,
+  ): Promise<boolean> {
+    const safeText = sanitizeAssistantText(text);
+    if (
+      this.disposed ||
+      !safeText ||
+      this.snapshot.phase !== "idle" ||
+      this.snapshot.continuousSessionActive ||
+      this.snapshot.pushToTalkArmed ||
+      !options.voiceEnabled ||
+      !this.voiceOutputEnabled
+    ) {
+      return false;
+    }
+
+    const serial = ++this.operation;
+    const spokenOptions: VoiceConversationOptions = { ...options, mode: "manual" };
+    this.update({
+      responseEmotion: emotion,
+      responseReaction: reaction,
+      error: null,
+      notice: null,
+    });
+    await this.speak(
+      safeText,
+      emotion,
+      spokenOptions,
+      serial,
+      false,
+      undefined,
+      undefined,
+      reaction,
+    );
+    return serial === this.operation && this.getSnapshot().phase !== "error";
+  }
+ pauseSpeaking(): void {
     if (this.snapshot.phase !== "speaking" || this.snapshot.playbackState !== "playing" || !this.activePlayback) return;
     const source = this.activePlaybackSource ?? this.activePlayback.options.voiceSource;
     let pausedNatively = false;

@@ -7,7 +7,16 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "validate:epsilon": "node scripts/validate-phase-epsilon-1.mjs",
+    "validate:epsilon-regression": "node scripts/validate-phase-epsilon-regression.mjs",
+    "validate:epsilon-runtime": "node scripts/validate-epsilon-foundation-1-runtime-hotfix.mjs",
+    "validate:epsilon2": "node scripts/validate-phase-epsilon-2.mjs",
+    "validate:epsilon2-regression": "node scripts/validate-phase-epsilon-2-regression.mjs",
+    "validate:epsilon3": "node scripts/validate-phase-epsilon-3.mjs",
+    "validate:epsilon3-regression": "node scripts/validate-phase-epsilon-3-regression.mjs",
+    "validate:epsilon4": "node scripts/validate-phase-epsilon-4.mjs",
+    "validate:epsilon4-regression": "node scripts/validate-phase-epsilon-4-regression.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2",

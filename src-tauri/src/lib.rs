@@ -2,6 +2,7 @@ mod ai_provider;
 mod memory;
 mod tasks;
 mod security;
+mod epsilon;
 
 use base64::{engine::general_purpose::STANDARD as BASE64_STANDARD, Engine as _};
 use ai_provider::{
@@ -26,6 +27,7 @@ use security::{
     security_process_poll, security_process_start, security_set_emergency_stop,
     SecurityState,
 };
+use epsilon::{epsilon_get_desktop_snapshot, epsilon_read_active_window_context};
 use serde::{Deserialize, Serialize};
 use std::{
     fs,
@@ -1326,6 +1328,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
+            epsilon_get_desktop_snapshot,
+            epsilon_read_active_window_context,
             get_system_idle_ms,
             get_keyboard_activity_snapshot_v2,
             poll_global_keyboard_activity,

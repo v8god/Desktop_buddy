@@ -38,10 +38,18 @@ import { AIProviderPanel } from "./AIProviderPanel";
 import { PersonalityPanel } from "./PersonalityPanel";
 import { TaskMonitorPanel } from "./TaskMonitorPanel";
 import { SecurityPanel } from "./SecurityPanel";
+import { CompanionPanel } from "./CompanionPanel";
+import type { CompanionEngineSnapshot, CompanionEventType, CompanionPreferences } from "../../epsilon/models/CompanionTypes";
 
 interface CharacterQuickPanelProps {
   readonly action: RadialActionId | null;
   readonly preferences: BuddyPreferences;
+  readonly companionSnapshot: CompanionEngineSnapshot;
+  readonly companionPreferences: CompanionPreferences;
+  readonly onCompanionPreferencesChange: (next: CompanionPreferences) => void;
+  readonly onCompanionTestEvent: (event: CompanionEventType) => void;
+  readonly onCompanionCaptureScreen: () => Promise<void>;
+  readonly onCompanionClearScreen: () => void;
   readonly characterGender: VoiceGenderHint;
   readonly activeAnimation: string | null;
   readonly activeState: string | null;
@@ -136,6 +144,7 @@ interface CharacterQuickPanelProps {
 export function CharacterQuickPanel(props: CharacterQuickPanelProps) {
   const {
     action, preferences, characterGender,
+    companionSnapshot, companionPreferences, onCompanionPreferencesChange, onCompanionTestEvent, onCompanionCaptureScreen, onCompanionClearScreen,
     keyboardStatus, voiceSnapshot, voiceOptions, memorySnapshot, aiProviderSnapshot, taskSnapshot, personalitySnapshot,
     securityPolicies, pendingPermissions, securityAuditEvents, securityTemporaryGrants, securityTestResult, emergencyStopState, agentRuntimeSnapshot,
     onMemorySearch, onMemoryAdd, onMemoryDelete, onMemoryEdit, onMemoryClassify, onMemoryPin, onMemoryConfirmCandidate,
@@ -350,6 +359,17 @@ export function CharacterQuickPanel(props: CharacterQuickPanelProps) {
         </div>
       )}
 
+      {action === "companion" && (
+        <CompanionPanel
+          snapshot={companionSnapshot}
+          preferences={companionPreferences}
+          characterGender={characterGender}
+          onChange={onCompanionPreferencesChange}
+          onTestEvent={onCompanionTestEvent}
+          onCaptureScreen={onCompanionCaptureScreen}
+          onClearScreen={onCompanionClearScreen}
+        />
+      )}
       {action === "settings" && (
         <div className="quick-panel-content quick-settings">
           <ToggleRow label="Follow desktop cursor" description="Move the eyes and head toward the global pointer." checked={preferences.cursorTrackingEnabled} onChange={checked => onPreferencesChange({ ...preferences, cursorTrackingEnabled: checked })} />
@@ -563,6 +583,7 @@ function panelTitle(action: RadialActionId): string {
   switch (action) {
     case "talk": return "Talk";
     case "tasks": return "AI activity";
+    case "companion": return "Companion";
     case "settings": return "Settings";
     case "personality": return "Personality";
     case "security": return "Security";

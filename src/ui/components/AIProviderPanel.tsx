@@ -240,6 +240,7 @@ function ProviderCard(props: ProviderCardProps) {
   const [baseUrl, setBaseUrl] = useState(provider.baseUrl);
   const [chatPath, setChatPath] = useState(provider.chatPath);
   const [healthPath, setHealthPath] = useState(provider.healthPath);
+  const [visionEnabled, setVisionEnabled] = useState(provider.capabilities.includes("vision"));
   const [keyLabel, setKeyLabel] = useState("");
   const [keyValue, setKeyValue] = useState("");
 
@@ -250,6 +251,7 @@ function ProviderCard(props: ProviderCardProps) {
     setBaseUrl(provider.baseUrl);
     setChatPath(provider.chatPath);
     setHealthPath(provider.healthPath);
+    setVisionEnabled(provider.capabilities.includes("vision"));
   }, [provider]);
 
   const orderedCredentials = [...credentials].sort((left, right) => left.priority - right.priority || left.createdAt - right.createdAt);
@@ -275,6 +277,11 @@ function ProviderCard(props: ProviderCardProps) {
             />
             Provider enabled
           </label>
+          <label className="ai-inline-toggle">
+            <input type="checkbox" checked={visionEnabled} disabled={disabled} onChange={event => setVisionEnabled(event.target.checked)} />
+            Model supports image / vision input
+          </label>
+          <small className="ai-secret-note">Enable this only when the configured model and endpoint accept image input.</small>
           <div className="ai-provider-fields">
             <label><span>Display name</span><input value={label} onChange={event => setLabel(event.target.value)} disabled={disabled || provider.builtin} /></label>
             <label><span>Routing priority</span><input type="number" value={priority} onChange={event => setPriority(Math.trunc(Number(event.target.value)))} disabled={disabled} /></label>
@@ -290,6 +297,7 @@ function ProviderCard(props: ProviderCardProps) {
               priority,
               defaultModel: model.trim(),
               allowedModels: model.trim() ? [model.trim()] : provider.allowedModels,
+              capabilities: visionEnabled ? ["text", "vision"] : ["text"],
               baseUrl: baseUrl.trim(),
               chatPath: chatPath.trim(),
               healthPath: healthPath.trim(),
@@ -393,6 +401,7 @@ function CustomProviderForm({ disabled, onSave }: {
   const [requiresCredential, setRequiresCredential] = useState(true);
   const [authHeader, setAuthHeader] = useState("Authorization");
   const [authPrefix, setAuthPrefix] = useState("Bearer ");
+  const [visionEnabled, setVisionEnabled] = useState(false);
 
   return (
     <div className="ai-custom-provider-form">
@@ -405,6 +414,7 @@ function CustomProviderForm({ disabled, onSave }: {
       <label><span>Chat path</span><input value={chatPath} onChange={event => setChatPath(event.target.value)} disabled={disabled} /></label>
       <label><span>Health path</span><input value={healthPath} onChange={event => setHealthPath(event.target.value)} placeholder="Optional" disabled={disabled} /></label>
       <label><span>Model identifier</span><input value={model} onChange={event => setModel(event.target.value)} disabled={disabled} /></label>
+      <label className="ai-inline-toggle"><input type="checkbox" checked={visionEnabled} onChange={event => setVisionEnabled(event.target.checked)} disabled={disabled} /> Model supports image / vision input</label>
       <label className="ai-inline-toggle"><input type="checkbox" checked={requiresCredential} onChange={event => setRequiresCredential(event.target.checked)} disabled={disabled} /> Endpoint requires a token</label>
       {requiresCredential && (
         <>
@@ -423,7 +433,7 @@ function CustomProviderForm({ disabled, onSave }: {
         healthPath: healthPath.trim(),
         defaultModel: model.trim(),
         allowedModels: [model.trim()],
-        capabilities: ["text"],
+        capabilities: visionEnabled ? ["text", "vision"] : ["text"],
         protocol,
         requiresCredential,
         authMode: requiresCredential ? "custom-header" : "none",

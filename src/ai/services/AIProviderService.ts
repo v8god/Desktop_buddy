@@ -46,9 +46,11 @@ export class AIProviderService {
     return () => this.listeners.delete(listener);
   }
 
-  hasConfiguredRoute(): boolean {
+  hasConfiguredRoute(requiredCapabilities: readonly string[] = ["text"]): boolean {
     return this.snapshot.providers.some(provider =>
-      provider.enabled && (
+      provider.enabled
+      && requiredCapabilities.every(required => provider.capabilities.includes(required))
+      && (
         !provider.requiresCredential ||
         this.snapshot.credentials.some(credential => credential.providerId === provider.id && credential.enabled)
       ),
